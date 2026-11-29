@@ -15,8 +15,12 @@
 
 /* DM list background */
 #app-mount #{classes.$private-channels} {
-    @include mixins.backdrop-blur();
     background: transparent !important;
+}
+
+/* CollapsibleUI floating direct-message list */
+:where(:root:has(bd-styles > #CollapsibleUI-channelList_float)) #app-mount #{classes.$channels-sidebar-list} > #{classes.$private-channels} {
+    @include mixins.backdrop-blur();
 }
 
 /* Keep the DM list clear of the floating user panel */

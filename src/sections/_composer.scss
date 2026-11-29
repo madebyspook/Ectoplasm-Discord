@@ -102,3 +102,61 @@
     @include mixins.glass-panel();
     @include mixins.backdrop-blur();
 }
+
+/* Slash-command picker */
+#app-mount #{classes.$command-picker} {
+    @include mixins.glass-panel();
+    @include mixins.backdrop-blur();
+
+    #{classes.$command-picker-rail} {
+        background-color: var(--spook-glass-dark) !important;
+
+        #{classes.$command-picker-rail-selected} {
+            background-color: var(--spook-background-select) !important;
+        }
+    }
+
+    #{classes.$command-picker-category-label} {
+        color: var(--spook-neon) !important;
+    }
+
+    #{classes.$command-picker-title} {
+        color: var(--spook-primary) !important;
+    }
+
+    #{classes.$command-picker-description},
+    #{classes.$command-picker-source} {
+        color: var(--spook-secondary) !important;
+    }
+
+    [role="option"]:is(:hover, [aria-selected="true"]):not([aria-disabled="true"]) {
+        > #{classes.$command-picker-row-surface} {
+            background-color: var(--spook-background-select) !important;
+        }
+
+        #{classes.$command-picker-title} {
+            @include mixins.glowing-text($shadow: var(--spook-glow-neon-weak));
+        }
+    }
+}
+
+/* Schedule Message and Create a Poll dialogs */
+#app-mount [role="dialog"] #{classes.$modal-v2-container}:has(:is(#{classes.$schedule-form}, #{classes.$poll-form})) {
+    @include mixins.glass-panel();
+    @include mixins.backdrop-blur();
+}
+
+#app-mount [role="dialog"] :is(#{classes.$schedule-form}, #{classes.$poll-form}) #{classes.$input-wrapper} {
+    background-color: var(--spook-glass-dark) !important;
+}
+
+/* Time and poll duration dropdowns, and the calendar rendered outside the dialog. */
+#app-mount [role="dialog"] :is(#{classes.$schedule-form}, #{classes.$poll-form}) #{classes.$select-dropdown},
+#app-mount:has([role="dialog"] #{classes.$schedule-form}) #{classes.$date-picker-calendar} {
+    @include mixins.glass-panel();
+    @include mixins.backdrop-blur();
+}
+
+#app-mount:has([role="dialog"] #{classes.$schedule-form}) #{classes.$date-picker-calendar} .react-datepicker__header {
+    background: transparent !important;
+}

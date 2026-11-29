@@ -17,6 +17,11 @@
     background: transparent !important;
 }
 
+/* Channels & Roles onboarding prompt */
+#app-mount #{classes.$browse-channels-chat} #{classes.$browse-channels-onboarding-prompt} {
+    @include mixins.glass-panel();
+}
+
 /* Channel rows */
 #app-mount #{classes.$browse-channels-chat} #{classes.$browse-channels-channel-row} {
     background: var(--spook-glass-dark) !important;

@@ -13,9 +13,13 @@
 
 /* Channel List Background */
 #app-mount #{classes.$channels-container} {
-    @include mixins.backdrop-blur();
     background: var(--spook-glass-dark) !important;
     margin-bottom: 20px !important;
+}
+
+/* CollapsibleUI floating channel list */
+:where(:root:has(bd-styles > #CollapsibleUI-channelList_float)) #app-mount #{classes.$channels-sidebar-list} > #{classes.$channels-container} {
+    @include mixins.backdrop-blur();
 }
 
 /* User status and settings panel */
