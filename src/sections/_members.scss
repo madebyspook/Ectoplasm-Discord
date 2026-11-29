@@ -5,6 +5,11 @@
 #app-mount #{classes.$members},
 #app-mount #{classes.$members-wrap}#{classes.$members-wrap-container} {
     background: var(--spook-glass-dark) !important;
+}
+
+/* CollapsibleUI floating member list */
+:where(:root:has(bd-styles > #CollapsibleUI-membersList_float)) #app-mount #{classes.$members-wrap}:not(#{classes.$members-wrap-container}) > #{classes.$members},
+:where(:root:has(bd-styles > #CollapsibleUI-membersList_float)) #app-mount #{classes.$members-wrap}#{classes.$members-wrap-container} {
     @include mixins.backdrop-blur();
 }
 

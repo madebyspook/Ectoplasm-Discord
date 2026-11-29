@@ -1,6 +1,8 @@
 @use "../abstracts/classes";
 @use "../abstracts/mixins";
 
+$non-destructive-menu-item: "#{classes.$menu-popout-item}:not(:where(#{classes.$menu-popout-item-danger}))";
+
 /* Glass styling */
 #app-mount #{classes.$message-popover} {
     @include mixins.glass-panel();
@@ -11,6 +13,27 @@
 #app-mount #{classes.$thread-browser} {
     @include mixins.glass-panel();
     @include mixins.backdrop-blur();
+}
+
+/* Inbox and pinned messages */
+#app-mount #{classes.$inbox-popout},
+#app-mount #{classes.$pinned-messages-popout} {
+    @include mixins.glass-panel();
+    @include mixins.backdrop-blur();
+}
+
+#app-mount #{classes.$pinned-messages-popout} #{classes.$pinned-messages-header} {
+    background: transparent !important;
+}
+
+/* Server Events dialog */
+#app-mount [role="dialog"] #{classes.$modal-root}:has(> #{classes.$events-list-content}) {
+    @include mixins.glass-panel();
+    @include mixins.backdrop-blur();
+}
+
+#app-mount #{classes.$events-list-content} #{classes.$event-card} {
+    background-color: var(--spook-glass-dark) !important;
 }
 
 /* Glass styling */
@@ -85,25 +108,25 @@
 
 
 /* Context menu icons */
-#app-mount #{classes.$menu-popout} #{classes.$menu-popout-item} #{classes.$menu-popout-icon} {
+#app-mount #{classes.$menu-popout} #{$non-destructive-menu-item} #{classes.$menu-popout-icon} {
     color: var(--spook-primary) !important;
     filter: none !important;
 }
 
 /* Context menu icons hover */
-#app-mount #{classes.$menu-popout} #{classes.$menu-popout-item}:hover #{classes.$menu-popout-icon},
-#app-mount #{classes.$menu-popout} #{classes.$menu-popout-item}:hover #{classes.$menu-popout-icon} path[fill="currentColor"] {
+#app-mount #{classes.$menu-popout} #{$non-destructive-menu-item}:hover #{classes.$menu-popout-icon},
+#app-mount #{classes.$menu-popout} #{$non-destructive-menu-item}:hover #{classes.$menu-popout-icon} path[fill="currentColor"] {
     @include mixins.icon-hover-glow($filter: var(--spook-glow-filter-strong) !important);
     fill: var(--spook-neon) !important;
 }
 
 /* Context menu labels */
-#app-mount #{classes.$menu-popout} #{classes.$menu-popout-label} {
+#app-mount #{classes.$menu-popout} :where(#{$non-destructive-menu-item}) #{classes.$menu-popout-label} {
     color: var(--spook-primary) !important;
 }
 
 /* Hovered context menu labels */
-#app-mount #{classes.$menu-popout} #{classes.$menu-popout-item}:hover #{classes.$menu-popout-label} {
+#app-mount #{classes.$menu-popout} #{$non-destructive-menu-item}:hover #{classes.$menu-popout-label} {
     @include mixins.glowing-text();
     filter: var(--spook-glow-filter-weak);
 }

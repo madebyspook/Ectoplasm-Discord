@@ -51,3 +51,28 @@
 #app-mount #{classes.$settings-modal} #{classes.$settings-control} svg[fill="none"] {
     stroke: var(--spook-secondary) !important;
 }
+
+/* Current user settings page */
+#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}[aria-current="page"] {
+    @include mixins.selection-highlight($shadow: var(--spook-glow-neon-weak));
+    color: var(--spook-neon) !important;
+}
+
+#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}[aria-current="page"] [data-text-variant],
+#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}[aria-current="page"] #{classes.$item-v2-icon} {
+    color: inherit !important;
+}
+
+/* Server Notification Settings and its mute-duration dropdown */
+#app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$server-notification-settings}),
+#app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$server-notification-settings}) #{classes.$select-dropdown} {
+    @include mixins.glass-panel();
+    @include mixins.backdrop-blur();
+}
+
+/* Custom status dialog and its clear-after dropdown */
+#app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$custom-status-duration}),
+#app-mount #{classes.$select-popout}:has(#{classes.$custom-status-duration-option}) {
+    @include mixins.glass-panel();
+    @include mixins.backdrop-blur();
+}

@@ -22,10 +22,20 @@
     filter: var(--spook-glow-filter-weak);
 }
 
+/* Voice-channel text chat panel */
+#app-mount #{classes.$thread-container}#{classes.$thread-container-floating},
+#app-mount #{classes.$thread-container}:has(> #{classes.$voice-text-chat}) {
+    background: var(--spook-glass-dark) !important;
+}
+
 /* Collapsible voice-channel text chat */
 #app-mount #{classes.$thread-container}#{classes.$thread-container-floating} {
-    background: var(--spook-glass-dark) !important;
     @include mixins.backdrop-blur();
+}
+
+/* Voice-channel text chat notice */
+#app-mount #{classes.$voice-text-chat} #{classes.$voice-text-chat-notice} {
+    @include mixins.glass-panel();
 }
 
 /* Remove opaque backgrounds from nested voice-chat surfaces */
