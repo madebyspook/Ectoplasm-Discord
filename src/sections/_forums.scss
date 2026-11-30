@@ -83,16 +83,21 @@
     color: var(--spook-secondary) !important;
 }
 
+/* New post tag hover and keyboard focus */
+#app-mount #{classes.$new-post-form} #{classes.$post-pill}[aria-pressed="false"]:is(:hover, :focus-visible) {
+    @include mixins.selection-highlight($shadow: var(--spook-glow-neon-weak));
+}
+
 
 
 /* Forum Post Cards */
-#app-mount [class*="mainCard_"] {
+#app-mount #{classes.$forum-main-card} {
     @include mixins.glass-panel($background: var(--spook-glass-card));
     @include mixins.backdrop-blur();
 }
 
 /* Forum Post Cards Hover */
-#app-mount [class*="mainCard_"]:hover {
+#app-mount #{classes.$forum-main-card}:hover {
     background: var(--spook-glass-card-hover) !important;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.65),

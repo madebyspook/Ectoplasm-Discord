@@ -25,13 +25,11 @@
 }
 
 /* Category */
-#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar-label},
-#app-mount #{classes.$friends-tab-bar} #{classes.$friends-tab-item}#{classes.$settings-tab-selected} {
+#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar-label} {
     color: var(--spook-neon) !important;
 }
 
 /* muted settings text */
-#app-mount #{classes.$friends-tab-bar} #{classes.$friends-tab-item},
 #app-mount #{classes.$settings-modal} #{classes.$item-v2} [data-text-variant],
 #app-mount #{classes.$settings-modal} #{classes.$settings-submenu-item} [data-text-variant],
 #app-mount #{classes.$settings-modal} #{classes.$text-sm-normal} {
@@ -52,14 +50,14 @@
     stroke: var(--spook-secondary) !important;
 }
 
-/* Current user settings page */
-#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}[aria-current="page"] {
+/* Current and highlighted user settings navigation */
+#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}:is([aria-current="page"], :hover, :focus-visible) {
     @include mixins.selection-highlight($shadow: var(--spook-glow-neon-weak));
     color: var(--spook-neon) !important;
 }
 
-#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}[aria-current="page"] [data-text-variant],
-#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}[aria-current="page"] #{classes.$item-v2-icon} {
+#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}:is([aria-current="page"], :hover, :focus-visible) [data-text-variant],
+#app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}:is([aria-current="page"], :hover, :focus-visible) #{classes.$item-v2-icon} {
     color: inherit !important;
 }
 

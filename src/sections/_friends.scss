@@ -6,6 +6,12 @@
     @include mixins.wallpaper-host();
 }
 
+/* CollapsibleUI floating Friends activity panel */
+:where(:root:has(bd-styles > #CollapsibleUI-activityPanel_float)) #app-mount main#{classes.$friends} #{classes.$friends-activity-panel} {
+    background: var(--spook-glass-dark) !important;
+    @include mixins.backdrop-blur();
+}
+
 /* Friends search field */
 #app-mount #{classes.$friends-search-bar} #{classes.$input-surface} {
     @include mixins.glass-panel();
@@ -64,9 +70,12 @@
 }
 
 /* Friends search placeholder and icon */
-#app-mount #{classes.$friends-search-bar} #{classes.$input}::placeholder,
-#app-mount #{classes.$friends-search-bar} #{classes.$input-icon} svg path {
+#app-mount #{classes.$friends-search-bar} #{classes.$input}::placeholder {
     color: var(--spook-secondary) !important;
+}
+
+#app-mount #{classes.$friends-search-bar} #{classes.$input-icon} svg path {
+    fill: var(--spook-secondary) !important;
 }
 
 /* Friend request notification badges: sidebar Friends link and Pending tab */
@@ -76,6 +85,14 @@
 }
 
 /* Friends header tabs */
+#app-mount #{classes.$friends-tab-bar} #{classes.$friends-tab-item} {
+    color: var(--spook-secondary) !important;
+}
+
+#app-mount #{classes.$friends-tab-bar} #{classes.$friends-tab-item}#{classes.$settings-tab-selected} {
+    color: var(--spook-neon) !important;
+}
+
 #app-mount #{classes.$friends-tab-bar} #{classes.$friends-tab-item} #{classes.$friends-item-text} {
     color: var(--spook-primary) !important;
 }

@@ -1,6 +1,8 @@
 @use "../abstracts/classes";
 @use "../abstracts/mixins";
 
+$message-picker-panels: "#app-mount :is(#emoji-picker-tab-panel, #sticker-picker-tab-panel, #gif-picker-tab-panel)";
+
 /* Glass styling */
 #app-mount #{classes.$emoji-picker-inspector},
 #app-mount #{classes.$emoji-content-wrapper} {
@@ -10,6 +12,12 @@
 
 /* Profile image source and avatar GIF dialogs */
 #app-mount [role="dialog"] #{classes.$modal-v2-container}:has(:is(#{classes.$avatar-image-picker-options}, #{classes.$avatar-gif-picker})) {
+    @include mixins.glass-panel();
+    @include mixins.backdrop-blur();
+}
+
+/* Emoji skin-tone options */
+#app-mount #emoji-picker-tab-panel #{classes.$emoji-skin-tone-options} {
     @include mixins.glass-panel();
     @include mixins.backdrop-blur();
 }
@@ -31,6 +39,11 @@
     background: var(--spook-glass-dark) !important;
 }
 
+/* Emoji grid selection */
+#app-mount #emoji-picker-tab-panel #{classes.$emoji-item-selected} {
+    @include mixins.selection-highlight($shadow: var(--spook-glow-neon-weak));
+}
+
 /* Picker scrollbar */
 #app-mount #{classes.$emoji-category-scroller}::-webkit-scrollbar-thumb,
 #app-mount #{classes.$gif-picker-container}::-webkit-scrollbar-thumb {
@@ -38,34 +51,29 @@
 }
 
 /* Picker search glass styling */
-#app-mount #emoji-picker-tab-panel #{classes.$input-container},
-#app-mount #sticker-picker-tab-panel #{classes.$input-container},
-#app-mount #gif-picker-tab-panel #{classes.$input-container} {
+#{$message-picker-panels} #{classes.$input-container} {
     @include mixins.glass-panel();
     @include mixins.backdrop-blur();
 }
 
+#{$message-picker-panels} #{classes.$input-container}:has(#{classes.$input}:focus-visible) {
+    outline: 2px solid var(--spook-accent);
+    outline-offset: 2px;
+}
+
 /* Remove Search primary blue frame */
-#app-mount #emoji-picker-tab-panel #{classes.$input-surface},
-#app-mount #sticker-picker-tab-panel #{classes.$input-surface},
-#app-mount #gif-picker-tab-panel #{classes.$input-surface} {
+#{$message-picker-panels} #{classes.$input-surface} {
     background: transparent !important;
     border: none !important;
     outline: none !important;
 }
 
 /* Picker search text and icon */
-#app-mount #emoji-picker-tab-panel #{classes.$input},
-#app-mount #emoji-picker-tab-panel #{classes.$input-icon},
-#app-mount #emoji-picker-tab-panel #{classes.$input}::placeholder,
-#app-mount #sticker-picker-tab-panel #{classes.$input},
-#app-mount #sticker-picker-tab-panel #{classes.$input-icon},
-#app-mount #sticker-picker-tab-panel #{classes.$input}::placeholder,
-#app-mount #gif-picker-tab-panel #{classes.$input},
-#app-mount #gif-picker-tab-panel #{classes.$input-icon},
-#app-mount #gif-picker-tab-panel #{classes.$input}::placeholder {
+#{$message-picker-panels} #{classes.$input},
+#{$message-picker-panels} #{classes.$input-icon},
+#{$message-picker-panels} #{classes.$input}::placeholder {
     color: var(--spook-primary) !important;
-}  
+}
 
 /* Picker category labels */
 #app-mount #{classes.$pickers-category-name} {

@@ -302,14 +302,14 @@
 
 
 /* Code container sizing */
-#app-mount [class*="markup_"] pre,
-#app-mount [class*="codeContainer_"] {
+#app-mount #{classes.$markup} pre,
+#app-mount #{classes.$code-container} {
     width: 100% !important;
     max-width: none !important;
 }
 
 /* Code block background */
-#app-mount [class*="markup_"] code {
+#app-mount #{classes.$markup} code {
     @include mixins.glass-panel($background: var(--spook-glass-dark));
 }
 

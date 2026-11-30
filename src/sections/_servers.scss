@@ -18,3 +18,13 @@
 #app-mount #{classes.$guild-badge-lower} [class*="numberBadge"] {
     @include mixins.notification-badge();
 }
+
+/* Server folder settings */
+#app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$server-folder-color-control}) {
+    @include mixins.glass-panel();
+    @include mixins.backdrop-blur();
+}
+
+#app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$server-folder-color-control}) #{classes.$input-wrapper} {
+    background-color: var(--spook-glass-dark) !important;
+}

@@ -2,6 +2,7 @@
 @use "../abstracts/mixins";
 
 $non-destructive-menu-item: "#{classes.$menu-popout-item}:not(:where(#{classes.$menu-popout-item-danger}))";
+$highlighted-menu-item: "#{$non-destructive-menu-item}:is(:hover, #{classes.$menu-popout-item-focused}):not(:where([aria-disabled=\"true\"]))";
 
 /* Glass styling */
 #app-mount #{classes.$message-popover} {
@@ -22,7 +23,8 @@ $non-destructive-menu-item: "#{classes.$menu-popout-item}:not(:where(#{classes.$
     @include mixins.backdrop-blur();
 }
 
-#app-mount #{classes.$pinned-messages-popout} #{classes.$pinned-messages-header} {
+#app-mount #{classes.$pinned-messages-popout} #{classes.$pinned-messages-header},
+#app-mount #{classes.$pinned-messages-popout} > .BGM-body {
     background: transparent !important;
 }
 
@@ -82,6 +84,7 @@ $non-destructive-menu-item: "#{classes.$menu-popout-item}:not(:where(#{classes.$
 /* Tooltips */
 #app-mount #{classes.$tooltip-v2},
 #app-mount .bd-tooltip,
+#app-mount #{classes.$betterdiscord-tooltip},
 #app-mount #{classes.$reaction-tooltip} {
     @include mixins.glass-panel();
     @include mixins.backdrop-blur();
@@ -91,12 +94,17 @@ $non-destructive-menu-item: "#{classes.$menu-popout-item}:not(:where(#{classes.$
 #app-mount .bd-tooltip-pointer {
     fill: transparent !important;
 }
+#app-mount #{classes.$betterdiscord-tooltip} #{classes.$betterdiscord-tooltip-pointer} {
+    border-color: transparent !important;
+}
 
 /* Tooltip text */
 #{classes.$tooltip-v2},
 #{classes.$tooltip-v2} *,
 .bd-tooltip,
 .bd-tooltip *,
+#app-mount #{classes.$betterdiscord-tooltip},
+#app-mount #{classes.$betterdiscord-tooltip} *,
 #app-mount #{classes.$popovers-emoji-tooltip-text}#{classes.$text-sm-medium} {
     color: var(--spook-neon) !important;
 }
@@ -113,9 +121,9 @@ $non-destructive-menu-item: "#{classes.$menu-popout-item}:not(:where(#{classes.$
     filter: none !important;
 }
 
-/* Context menu icons hover */
-#app-mount #{classes.$menu-popout} #{$non-destructive-menu-item}:hover #{classes.$menu-popout-icon},
-#app-mount #{classes.$menu-popout} #{$non-destructive-menu-item}:hover #{classes.$menu-popout-icon} path[fill="currentColor"] {
+/* Highlighted context menu icons */
+#app-mount #{classes.$menu-popout} #{$highlighted-menu-item} #{classes.$menu-popout-icon},
+#app-mount #{classes.$menu-popout} #{$highlighted-menu-item} #{classes.$menu-popout-icon} path[fill="currentColor"] {
     @include mixins.icon-hover-glow($filter: var(--spook-glow-filter-strong) !important);
     fill: var(--spook-neon) !important;
 }
@@ -125,8 +133,8 @@ $non-destructive-menu-item: "#{classes.$menu-popout-item}:not(:where(#{classes.$
     color: var(--spook-primary) !important;
 }
 
-/* Hovered context menu labels */
-#app-mount #{classes.$menu-popout} #{$non-destructive-menu-item}:hover #{classes.$menu-popout-label} {
+/* Highlighted context menu labels */
+#app-mount #{classes.$menu-popout} #{$highlighted-menu-item} #{classes.$menu-popout-label} {
     @include mixins.glowing-text();
     filter: var(--spook-glow-filter-weak);
 }
