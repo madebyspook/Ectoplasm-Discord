@@ -18,7 +18,10 @@ Ectoplasm is a BetterDiscord theme with dark translucent surfaces, customizable 
 - Preserve existing `--spook-*` variable names and their distinct purposes. Similar values do not make variables interchangeable.
 - Reuse existing Sass mixins where appropriate. Avoid abstractions that add complexity without meaningful benefit.
 - Preserve BackgroundManager integration, wallpaper configuration, and macOS Vibrancy behavior unless explicitly requested otherwise.
-- Do not change suspected outdated Discord selectors speculatively. Verify them against the live client when possible, or identify what requires manual inspection.
+- Inspect the live Discord DOM, relevant states, and winning computed styles before changing a selector. Prefer stable identifiers where reliable. Define generated class names as semantic aliases in `src/abstracts/_classes.scss` and keep rules in the owning `src/sections/` module.
+- Check that selectors match the intended elements without catching neighboring components. After reloading the development theme, verify the original interaction, including real pointer movement for hover states.
+- Keep [docs/COVERAGE.md](docs/COVERAGE.md) limited to outstanding styling gaps, unverified states, and blocked checks. Include a short reproduction path or prerequisite when useful and remove resolved items.
+- Preserve Collapsible UI's standard expanded panels and blurred temporary overlays. Verify the collapsed and permanently expanded states, then use pointer movement to check the overlay's reveal and dismissal.
 
 ## Build and Development
 
@@ -34,6 +37,7 @@ Ectoplasm is a BetterDiscord theme with dark translucent surfaces, customizable 
 ## Documentation and Distribution
 
 - Keep end-user installation instructions separate from contributor setup.
+- Build public artifacts with the shipped defaults. Keep personal wallpaper overrides out of release source and generated CSS.
 - Keep `README.md`, `CONTRIBUTING.md`, and GitHub templates consistent with the actual project behavior.
 - Do not invent screenshots, compatibility results, release notes, or release history.
 - Do not choose or add a license without an explicit owner decision.

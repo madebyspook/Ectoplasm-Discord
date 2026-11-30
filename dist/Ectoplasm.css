@@ -1,7 +1,7 @@
 /**
  * @name Ectoplasm
  * @author Made By Spook
- * @version 1.4.9
+ * @version 1.4.10
  * @description A sleek, near-black Discord theme with icy blue accents and optional blurred backgrounds for a translucent, glass-like appearance.
  * @source https://github.com/madebyspook/Ectoplasm-Discord
  * @updateUrl https://madebyspook.github.io/Ectoplasm-Discord/Ectoplasm.theme.css
@@ -235,6 +235,22 @@ body,
   box-shadow: var(--spook-glow-accent);
   filter: var(--spook-glow-filter-strong);
   text-shadow: 0 1px 3px rgb(0, 0, 0), 0 0 5px rgba(0, 0, 0, 0.9) !important;
+}
+
+
+/* Server folder settings */
+#app-mount [role=dialog] .container_dvN-MP:has(.colorPickerContainer_73d4fG) {
+  background: var(--spook-glass-light) !important;
+  border: var(--spook-glass-border) !important;
+  border-radius: var(--spook-glass-border-radius);
+  box-shadow: var(--spook-glass-box-shadow) !important;
+  backdrop-filter: var(--spook-glass-filter);
+  -webkit-backdrop-filter: var(--spook-glass-filter);
+}
+
+
+#app-mount [role=dialog] .container_dvN-MP:has(.colorPickerContainer_73d4fG) .wrapper_UcGqzv {
+  background-color: var(--spook-glass-dark) !important;
 }
 
 
@@ -501,6 +517,14 @@ body,
 }
 
 
+/* CollapsibleUI floating Friends activity panel */
+:where(:root:has(bd-styles > #CollapsibleUI-activityPanel_float)) #app-mount main.container_zrUwGA .nowPlayingColumn_zrUwGA {
+  background: var(--spook-glass-dark) !important;
+  backdrop-filter: var(--spook-glass-filter);
+  -webkit-backdrop-filter: var(--spook-glass-filter);
+}
+
+
 /* Friends search field */
 #app-mount .searchBar_wVFOQW .container_0PLWhS {
   background: var(--spook-glass-light) !important;
@@ -586,9 +610,13 @@ body,
 
 
 /* Friends search placeholder and icon */
-#app-mount .searchBar_wVFOQW .input_0PLWhS::placeholder,
-#app-mount .searchBar_wVFOQW .icon_0PLWhS svg path {
+#app-mount .searchBar_wVFOQW .input_0PLWhS::placeholder {
   color: var(--spook-secondary) !important;
+}
+
+
+#app-mount .searchBar_wVFOQW .icon_0PLWhS svg path {
+  fill: var(--spook-secondary) !important;
 }
 
 
@@ -603,6 +631,16 @@ body,
 
 
 /* Friends header tabs */
+#app-mount .tabBar_zrUwGA .item_zrUwGA {
+  color: var(--spook-secondary) !important;
+}
+
+
+#app-mount .tabBar_zrUwGA .item_zrUwGA.selected_6zZYhF {
+  color: var(--spook-neon) !important;
+}
+
+
 #app-mount .tabBar_zrUwGA .item_zrUwGA .itemText_6zZYhF {
   color: var(--spook-primary) !important;
 }
@@ -1103,15 +1141,15 @@ body,
 
 
 /* Code container sizing */
-#app-mount [class*=markup_] pre,
-#app-mount [class*=codeContainer_] {
+#app-mount .markup_ku1OHH pre,
+#app-mount .codeContainer_ku1OHH {
   width: 100% !important;
   max-width: none !important;
 }
 
 
 /* Code block background */
-#app-mount [class*=markup_] code {
+#app-mount .markup_ku1OHH code {
   background: var(--spook-glass-dark) !important;
   border: var(--spook-glass-border) !important;
   border-radius: var(--spook-glass-border-radius);
@@ -1141,6 +1179,7 @@ body,
 #app-mount .markup_ku1OHH .blockquoteDivider_ku1OHH {
   background: var(--spook-secondary) !important;
 }
+
 
 
 /* Glass styling */
@@ -1208,6 +1247,11 @@ body,
 }
 
 
+/* Animated expression icons paint through their own color variable. */
+#app-mount .channelTextArea_2x8-Qn .button_2x8-Qn:hover .lottieIconColors_69Onuk {
+  --__lottieIconColor: var(--spook-neon) !important;
+}
+
 
 
 #app-mount .stackedBars_2x8-Qn {
@@ -1258,7 +1302,7 @@ body,
 
 
 /* Attachment preview action buttons hover */
-#app-mount .upload_JyxBSo .actionBar_JyxBSo .button_Z0MHyc:hover {
+#app-mount .upload_JyxBSo .actionBar_JyxBSo .button_Z0MHyc:not(.dangerous_Z0MHyc):hover {
   color: var(--spook-neon) !important;
   filter: var(--spook-glow-filter-strong);
 }
@@ -1327,8 +1371,8 @@ body,
 }
 
 
-/* Schedule Message and Create a Poll dialogs */
-#app-mount [role=dialog] .container_dvN-MP:has(:is(.wrapper_nLpEde, .content_mCABKp)) {
+/* Schedule Message, Set Custom Reminder and Create a Poll dialogs */
+#app-mount :is([role=dialog], [role=alertdialog]) .container_dvN-MP:has(:is(.wrapper_nLpEde, .content_mCABKp, .doubleInput_GpenTv)) {
   background: var(--spook-glass-light) !important;
   border: var(--spook-glass-border) !important;
   border-radius: var(--spook-glass-border-radius);
@@ -1338,14 +1382,13 @@ body,
 }
 
 
-#app-mount [role=dialog] :is(.wrapper_nLpEde, .content_mCABKp) .wrapper_UcGqzv {
+#app-mount :is([role=dialog], [role=alertdialog]) :is(.wrapper_nLpEde, .content_mCABKp, .doubleInput_GpenTv) .wrapper_UcGqzv {
   background-color: var(--spook-glass-dark) !important;
 }
 
 
-/* Time and poll duration dropdowns, and the calendar rendered outside the dialog. */
-#app-mount [role=dialog] :is(.wrapper_nLpEde, .content_mCABKp) .selectDropdown_vWC4bk,
-#app-mount:has([role=dialog] .wrapper_nLpEde) .calendarContainer_tafmhI {
+/* Time and poll duration dropdowns */
+#app-mount :is([role=dialog], [role=alertdialog]) :is(.wrapper_nLpEde, .content_mCABKp, .doubleInput_GpenTv) .selectDropdown_vWC4bk {
   background: var(--spook-glass-light) !important;
   border: var(--spook-glass-border) !important;
   border-radius: var(--spook-glass-border-radius);
@@ -1355,8 +1398,24 @@ body,
 }
 
 
-#app-mount:has([role=dialog] .wrapper_nLpEde) .calendarContainer_tafmhI .react-datepicker__header {
+/* Scheduling, reminders and advanced search share the portaled calendar. */
+#app-mount:has(:is([role=dialog], [role=alertdialog]) :is(.wrapper_nLpEde, .doubleInput_GpenTv, .container_R726Px)) .calendarContainer_tafmhI {
+  background: var(--spook-glass-light) !important;
+  border: var(--spook-glass-border) !important;
+  border-radius: var(--spook-glass-border-radius);
+  box-shadow: var(--spook-glass-box-shadow) !important;
+  backdrop-filter: var(--spook-glass-filter);
+  -webkit-backdrop-filter: var(--spook-glass-filter);
+}
+
+
+#app-mount:has(:is([role=dialog], [role=alertdialog]) :is(.wrapper_nLpEde, .doubleInput_GpenTv, .container_R726Px)) .calendarContainer_tafmhI .react-datepicker__header {
   background: transparent !important;
+}
+
+
+#app-mount:has(:is([role=dialog], [role=alertdialog]) :is(.wrapper_nLpEde, .doubleInput_GpenTv, .container_R726Px)) .calendarContainer_tafmhI .react-datepicker__day--selected[aria-disabled=false]::after {
+  background-color: var(--spook-accent) !important;
 }
 
 
@@ -1480,10 +1539,17 @@ body,
 }
 
 
+/* New post tag hover and keyboard focus */
+#app-mount .form_owUmX8 .pill_snX-u4[aria-pressed=false]:is(:hover, :focus-visible) {
+  background: var(--spook-background-select) !important;
+  text-shadow: var(--spook-glow-neon-weak);
+}
+
+
 
 
 /* Forum Post Cards */
-#app-mount [class*=mainCard_] {
+#app-mount .mainCard_BkGrJJ {
   background: var(--spook-glass-card) !important;
   border: var(--spook-glass-border) !important;
   border-radius: var(--spook-glass-border-radius);
@@ -1494,7 +1560,7 @@ body,
 
 
 /* Forum Post Cards Hover */
-#app-mount [class*=mainCard_]:hover {
+#app-mount .mainCard_BkGrJJ:hover {
   background: var(--spook-glass-card-hover) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 1px 0 0 rgba(255, 255, 255, 0.22), inset -1px 0 0 rgba(5, 15, 30, 0.2), 0 0 14px rgba(from var(--spook-accent) r g b/0.45), 0 0 30px rgba(from var(--spook-accent) r g b/0.2) !important;
 }
@@ -1781,8 +1847,61 @@ body,
 }
 
 
+/* Let the search bar tint show through filter labels. */
+#app-mount .searchBar_i16Ad0 .searchFilter_tknKcK {
+  background-color: transparent !important;
+}
+
+
 /* Search suggestions dropdown: outer popout and scrollable inner layer */
 #app-mount .container_cbVzxY {
+  background: var(--spook-glass-light) !important;
+  border: var(--spook-glass-border) !important;
+  border-radius: var(--spook-glass-border-radius);
+  box-shadow: var(--spook-glass-box-shadow) !important;
+  backdrop-filter: var(--spook-glass-filter);
+  -webkit-backdrop-filter: var(--spook-glass-filter);
+}
+
+
+/* Quick Switcher */
+#app-mount [role=dialog] .container_dvN-MP:has(.quickswitcher_a1DYes) {
+  background: var(--spook-glass-light) !important;
+  border: var(--spook-glass-border) !important;
+  border-radius: var(--spook-glass-border-radius);
+  box-shadow: var(--spook-glass-box-shadow) !important;
+  backdrop-filter: var(--spook-glass-filter);
+  -webkit-backdrop-filter: var(--spook-glass-filter);
+}
+
+
+#app-mount .quickswitcher_a1DYes .input_a1DYes {
+  background-color: var(--spook-glass-dark) !important;
+}
+
+
+#app-mount .quickswitcher_a1DYes [role=option]:is(:hover, [aria-selected=true]):not([aria-disabled=true]) {
+  background-color: var(--spook-background-select) !important;
+}
+
+
+/* Advanced search filters dialog */
+#app-mount [role=dialog] .container_dvN-MP:has(.container_R726Px) {
+  background: var(--spook-glass-light) !important;
+  border: var(--spook-glass-border) !important;
+  border-radius: var(--spook-glass-border-radius);
+  box-shadow: var(--spook-glass-box-shadow) !important;
+  backdrop-filter: var(--spook-glass-filter);
+  -webkit-backdrop-filter: var(--spook-glass-filter);
+}
+
+
+#app-mount [role=dialog] .container_R726Px .wrapper_UcGqzv {
+  background-color: var(--spook-glass-dark) !important;
+}
+
+
+#app-mount [role=dialog] .container_R726Px .selectDropdown_vWC4bk {
   background: var(--spook-glass-light) !important;
   border: var(--spook-glass-border) !important;
   border-radius: var(--spook-glass-border-radius);
@@ -1827,20 +1946,16 @@ body,
 
 
 /* Search row hover */
-#app-mount .itemContainer_lm2_KW:hover,
-#app-mount .itemContainer_lm2_KW[aria-selected=true] {
+#app-mount .itemContainer_lm2_KW:is(:hover, [aria-selected=true]) {
   background: var(--spook-background-select) !important;
 }
 
 
 /* Search hover */
 #app-mount .itemContainer_lm2_KW:hover .autocompletePillContainer_lm2_KW .nonText_lm2_KW,
-#app-mount .itemContainer_lm2_KW:hover .itemIcon_lm2_KW,
-#app-mount .itemContainer_lm2_KW:hover [data-text-variant],
-#app-mount .itemContainer_lm2_KW:hover .nonText_lm2_KW,
-#app-mount .itemContainer_lm2_KW[aria-selected=true] .itemIcon_lm2_KW,
-#app-mount .itemContainer_lm2_KW[aria-selected=true] [data-text-variant],
-#app-mount .itemContainer_lm2_KW[aria-selected=true] .nonText_lm2_KW {
+#app-mount .itemContainer_lm2_KW:is(:hover, [aria-selected=true]) .itemIcon_lm2_KW,
+#app-mount .itemContainer_lm2_KW:is(:hover, [aria-selected=true]) [data-text-variant],
+#app-mount .itemContainer_lm2_KW:is(:hover, [aria-selected=true]) .nonText_lm2_KW {
   color: var(--spook-neon) !important;
   text-shadow: var(--spook-glow-neon-strong);
   filter: var(--spook-glow-filter-strong);
@@ -1878,14 +1993,12 @@ body,
 
 
 /* Category */
-#app-mount .modal__F9ieB .label_cR4ic2,
-#app-mount .tabBar_zrUwGA .item_zrUwGA.selected_6zZYhF {
+#app-mount .modal__F9ieB .label_cR4ic2 {
   color: var(--spook-neon) !important;
 }
 
 
 /* muted settings text */
-#app-mount .tabBar_zrUwGA .item_zrUwGA,
 #app-mount .modal__F9ieB .item_xyJHva [data-text-variant],
 #app-mount .modal__F9ieB .item_8qMUr2 [data-text-variant],
 #app-mount .modal__F9ieB [data-text-variant="body-sm/normal"] {
@@ -1909,16 +2022,16 @@ body,
 }
 
 
-/* Current user settings page */
-#app-mount .modal__F9ieB .sidebar_cR4ic2 .item_xyJHva[aria-current=page] {
+/* Current and highlighted user settings navigation */
+#app-mount .modal__F9ieB .sidebar_cR4ic2 .item_xyJHva:is([aria-current=page], :hover, :focus-visible) {
   background: var(--spook-background-select) !important;
   text-shadow: var(--spook-glow-neon-weak);
   color: var(--spook-neon) !important;
 }
 
 
-#app-mount .modal__F9ieB .sidebar_cR4ic2 .item_xyJHva[aria-current=page] [data-text-variant],
-#app-mount .modal__F9ieB .sidebar_cR4ic2 .item_xyJHva[aria-current=page] .icon_xyJHva {
+#app-mount .modal__F9ieB .sidebar_cR4ic2 .item_xyJHva:is([aria-current=page], :hover, :focus-visible) [data-text-variant],
+#app-mount .modal__F9ieB .sidebar_cR4ic2 .item_xyJHva:is([aria-current=page], :hover, :focus-visible) .icon_xyJHva {
   color: inherit !important;
 }
 
@@ -1982,7 +2095,8 @@ body,
 }
 
 
-#app-mount .messagesPopoutWrap_6bgemo .header_6bgemo {
+#app-mount .messagesPopoutWrap_6bgemo .header_6bgemo,
+#app-mount .messagesPopoutWrap_6bgemo > .BGM-body {
   background: transparent !important;
 }
 
@@ -2067,6 +2181,7 @@ body,
 /* Tooltips */
 #app-mount .tooltip_ZDdyhE,
 #app-mount .bd-tooltip,
+#app-mount .tooltip_3_v8qp,
 #app-mount .reactionTooltip_5l5ajC {
   background: var(--spook-glass-light) !important;
   border: var(--spook-glass-border) !important;
@@ -2082,12 +2197,18 @@ body,
   fill: transparent !important;
 }
 
+#app-mount .tooltip_3_v8qp .tooltipPointer_3_v8qp {
+  border-color: transparent !important;
+}
+
 
 /* Tooltip text */
 .tooltip_ZDdyhE,
 .tooltip_ZDdyhE *,
 .bd-tooltip,
 .bd-tooltip *,
+#app-mount .tooltip_3_v8qp,
+#app-mount .tooltip_3_v8qp *,
 #app-mount .emojiTooltipText_V_VY9Q[data-text-variant="body-sm/medium"] {
   color: var(--spook-neon) !important;
 }
@@ -2107,9 +2228,9 @@ body,
 }
 
 
-/* Context menu icons hover */
-#app-mount .menu_M3qk4j .item_M3qk4j:not(:where(.colorDanger_M3qk4j)):hover .icon_M3qk4j,
-#app-mount .menu_M3qk4j .item_M3qk4j:not(:where(.colorDanger_M3qk4j)):hover .icon_M3qk4j path[fill=currentColor] {
+/* Highlighted context menu icons */
+#app-mount .menu_M3qk4j .item_M3qk4j:not(:where(.colorDanger_M3qk4j)):is(:hover, .focused_M3qk4j):not(:where([aria-disabled=true])) .icon_M3qk4j,
+#app-mount .menu_M3qk4j .item_M3qk4j:not(:where(.colorDanger_M3qk4j)):is(:hover, .focused_M3qk4j):not(:where([aria-disabled=true])) .icon_M3qk4j path[fill=currentColor] {
   color: var(--spook-neon) !important;
   filter: var(--spook-glow-filter-strong) !important;
   fill: var(--spook-neon) !important;
@@ -2122,12 +2243,13 @@ body,
 }
 
 
-/* Hovered context menu labels */
-#app-mount .menu_M3qk4j .item_M3qk4j:not(:where(.colorDanger_M3qk4j)):hover .label_M3qk4j {
+/* Highlighted context menu labels */
+#app-mount .menu_M3qk4j .item_M3qk4j:not(:where(.colorDanger_M3qk4j)):is(:hover, .focused_M3qk4j):not(:where([aria-disabled=true])) .label_M3qk4j {
   color: var(--spook-neon) !important;
   text-shadow: var(--spook-glow-neon-strong);
   filter: var(--spook-glow-filter-weak);
 }
+
 
 
 /* Glass styling */
@@ -2144,6 +2266,17 @@ body,
 
 /* Profile image source and avatar GIF dialogs */
 #app-mount [role=dialog] .container_dvN-MP:has(:is(.optionsList_U8Q-Sg, .gifPickerContainer_-KEDVj)) {
+  background: var(--spook-glass-light) !important;
+  border: var(--spook-glass-border) !important;
+  border-radius: var(--spook-glass-border-radius);
+  box-shadow: var(--spook-glass-box-shadow) !important;
+  backdrop-filter: var(--spook-glass-filter);
+  -webkit-backdrop-filter: var(--spook-glass-filter);
+}
+
+
+/* Emoji skin-tone options */
+#app-mount #emoji-picker-tab-panel .diversitySelectorOptions_eHzdRB {
   background: var(--spook-glass-light) !important;
   border: var(--spook-glass-border) !important;
   border-radius: var(--spook-glass-border-radius);
@@ -2172,6 +2305,13 @@ body,
 }
 
 
+/* Emoji grid selection */
+#app-mount #emoji-picker-tab-panel .emojiItemSelected_6OcK5D {
+  background: var(--spook-background-select) !important;
+  text-shadow: var(--spook-glow-neon-weak);
+}
+
+
 /* Picker scrollbar */
 #app-mount .scroller_EwKtHG::-webkit-scrollbar-thumb,
 #app-mount .container_d2GpC2::-webkit-scrollbar-thumb {
@@ -2180,9 +2320,7 @@ body,
 
 
 /* Picker search glass styling */
-#app-mount #emoji-picker-tab-panel .container_UcGqzv,
-#app-mount #sticker-picker-tab-panel .container_UcGqzv,
-#app-mount #gif-picker-tab-panel .container_UcGqzv {
+#app-mount :is(#emoji-picker-tab-panel, #sticker-picker-tab-panel, #gif-picker-tab-panel) .container_UcGqzv {
   background: var(--spook-glass-light) !important;
   border: var(--spook-glass-border) !important;
   border-radius: var(--spook-glass-border-radius);
@@ -2192,10 +2330,14 @@ body,
 }
 
 
+#app-mount :is(#emoji-picker-tab-panel, #sticker-picker-tab-panel, #gif-picker-tab-panel) .container_UcGqzv:has(.input_0PLWhS:focus-visible) {
+  outline: 2px solid var(--spook-accent);
+  outline-offset: 2px;
+}
+
+
 /* Remove Search primary blue frame */
-#app-mount #emoji-picker-tab-panel .container_0PLWhS,
-#app-mount #sticker-picker-tab-panel .container_0PLWhS,
-#app-mount #gif-picker-tab-panel .container_0PLWhS {
+#app-mount :is(#emoji-picker-tab-panel, #sticker-picker-tab-panel, #gif-picker-tab-panel) .container_0PLWhS {
   background: transparent !important;
   border: none !important;
   outline: none !important;
@@ -2203,15 +2345,9 @@ body,
 
 
 /* Picker search text and icon */
-#app-mount #emoji-picker-tab-panel .input_0PLWhS,
-#app-mount #emoji-picker-tab-panel .icon_0PLWhS,
-#app-mount #emoji-picker-tab-panel .input_0PLWhS::placeholder,
-#app-mount #sticker-picker-tab-panel .input_0PLWhS,
-#app-mount #sticker-picker-tab-panel .icon_0PLWhS,
-#app-mount #sticker-picker-tab-panel .input_0PLWhS::placeholder,
-#app-mount #gif-picker-tab-panel .input_0PLWhS,
-#app-mount #gif-picker-tab-panel .icon_0PLWhS,
-#app-mount #gif-picker-tab-panel .input_0PLWhS::placeholder {
+#app-mount :is(#emoji-picker-tab-panel, #sticker-picker-tab-panel, #gif-picker-tab-panel) .input_0PLWhS,
+#app-mount :is(#emoji-picker-tab-panel, #sticker-picker-tab-panel, #gif-picker-tab-panel) .icon_0PLWhS,
+#app-mount :is(#emoji-picker-tab-panel, #sticker-picker-tab-panel, #gif-picker-tab-panel) .input_0PLWhS::placeholder {
   color: var(--spook-primary) !important;
 }
 
@@ -2264,9 +2400,23 @@ body,
 }
 
 
+/* Browse Channels search field */
+#app-mount .chat_xTP3zy .pageBody_fTKmdS > .header_fTKmdS .container_0PLWhS {
+  background: var(--spook-glass-light) !important;
+  border: var(--spook-glass-border) !important;
+  border-radius: var(--spook-glass-border-radius);
+  box-shadow: var(--spook-glass-box-shadow) !important;
+}
+
+
 /* Channel rows */
 #app-mount .chat_xTP3zy .channelRow_kU9idL {
   background: var(--spook-glass-dark) !important;
+}
+
+
+#app-mount .chat_xTP3zy .channelRow_kU9idL:not(.disabled_kU9idL):is(:hover, :focus-within) {
+  background: var(--spook-background-select) !important;
 }
 
 

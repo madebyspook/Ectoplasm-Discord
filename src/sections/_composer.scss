@@ -1,6 +1,10 @@
 @use "../abstracts/classes";
 @use "../abstracts/mixins";
 
+$dialog-role: ':is([role="dialog"], [role="alertdialog"])';
+$composer-dialog-form: ':is(#{classes.$schedule-form}, #{classes.$poll-form}, #{classes.$reminder-form})';
+$dialog-date-picker: '#app-mount:has(#{$dialog-role} :is(#{classes.$schedule-form}, #{classes.$reminder-form}, #{classes.$search-filters-form})) #{classes.$date-picker-calendar}';
+
 /* Glass styling */
 #app-mount #{classes.$channel-text-area},
 #app-mount #{classes.$channel-follow-wrapper} {
@@ -53,6 +57,10 @@
     @include mixins.icon-hover-glow();
 }    
 
+/* Animated expression icons paint through their own color variable. */
+#app-mount #{classes.$channel-text-area} #{classes.$channel-text-area-button}:hover #{classes.$composer-animated-icon} {
+    --__lottieIconColor: var(--spook-neon) !important;
+}
 
 
 #app-mount #{classes.$channel-text-area-stacked-bars} {
@@ -92,7 +100,7 @@
 }
 
 /* Attachment preview action buttons hover */
-#app-mount #{classes.$channel-text-area-upload} #{classes.$composer-action-bar} #{classes.$message-button}:hover {
+#app-mount #{classes.$channel-text-area-upload} #{classes.$composer-action-bar} #{classes.$message-button}:not(#{classes.$composer-dangerous}):hover {
     @include mixins.icon-hover-glow();
 }
 
@@ -140,23 +148,32 @@
     }
 }
 
-/* Schedule Message and Create a Poll dialogs */
-#app-mount [role="dialog"] #{classes.$modal-v2-container}:has(:is(#{classes.$schedule-form}, #{classes.$poll-form})) {
+/* Schedule Message, Set Custom Reminder and Create a Poll dialogs */
+#app-mount #{$dialog-role} #{classes.$modal-v2-container}:has(#{$composer-dialog-form}) {
     @include mixins.glass-panel();
     @include mixins.backdrop-blur();
 }
 
-#app-mount [role="dialog"] :is(#{classes.$schedule-form}, #{classes.$poll-form}) #{classes.$input-wrapper} {
+#app-mount #{$dialog-role} #{$composer-dialog-form} #{classes.$input-wrapper} {
     background-color: var(--spook-glass-dark) !important;
 }
 
-/* Time and poll duration dropdowns, and the calendar rendered outside the dialog. */
-#app-mount [role="dialog"] :is(#{classes.$schedule-form}, #{classes.$poll-form}) #{classes.$select-dropdown},
-#app-mount:has([role="dialog"] #{classes.$schedule-form}) #{classes.$date-picker-calendar} {
+/* Time and poll duration dropdowns */
+#app-mount #{$dialog-role} #{$composer-dialog-form} #{classes.$select-dropdown} {
     @include mixins.glass-panel();
     @include mixins.backdrop-blur();
 }
 
-#app-mount:has([role="dialog"] #{classes.$schedule-form}) #{classes.$date-picker-calendar} .react-datepicker__header {
+/* Scheduling, reminders and advanced search share the portaled calendar. */
+#{$dialog-date-picker} {
+    @include mixins.glass-panel();
+    @include mixins.backdrop-blur();
+}
+
+#{$dialog-date-picker} .react-datepicker__header {
     background: transparent !important;
+}
+
+#{$dialog-date-picker} .react-datepicker__day--selected[aria-disabled="false"]::after {
+    background-color: var(--spook-accent) !important;
 }

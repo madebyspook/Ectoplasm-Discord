@@ -17,17 +17,17 @@ npm test
 
 Edit `src/` for styling. Preserve the order in `src/main.scss`, existing selectors, `--spook-*` properties, and intentionally separate styling and diagnostic controls. Keep BackgroundManager and wallpaper behavior unchanged unless the proposal explicitly addresses them. Shared mixins live in `src/abstracts/_mixins.scss`; new abstraction layers and dependencies need a concrete benefit.
 
-Discord class names belong in `src/abstracts/_classes.scss`. Use its semantic aliases in section selectors and follow the [selector maintenance workflow](docs/SELECTORS.md) when Discord changes its DOM.
+Follow the [styling instructions](AGENTS.md#styling) when Discord changes its DOM. Track remaining styling and verification tasks in [COVERAGE.md](docs/COVERAGE.md).
 
-Generated CSS is tracked. Run the build and include the resulting loader and stylesheet changes when appropriate; do not edit generated files manually. Production metadata belongs in `package.json`. See [release preparation](docs/RELEASING.md) before changing the version.
+Generated CSS is tracked. Run the build and include the resulting loader and stylesheet changes when appropriate. Production metadata belongs in `package.json`. See [the release checklist](docs/DEVELOPMENT.md#before-release) before building public artifacts.
 
 ## Test the change
 
-Use `npm run watch` for repository output only. For a separate local development theme, use `npm run watch -- --dev` on macOS or specify an existing folder with `--themes-dir`. See the [README](README.md#watch-and-local-testing) for exact commands and installation behavior.
+Use `npm run watch` for repository output only. For a separate local development theme, use `npm run watch -- --dev` on macOS or specify an existing folder with `--themes-dir`. See [DEVELOPMENT.md](docs/DEVELOPMENT.md#setup) for local setup.
 
 Disable other full themes while testing and enable only the intended Ectoplasm theme. Do not enable Ectoplasm and EctoplasmDev together. The development theme must continue to be written in place; atomic replacement has caused BetterDiscord to unload it.
 
-Follow [docs/TESTING.md](docs/TESTING.md). For appearance-preserving work, compare a fresh compiled baseline and verify affected views in Discord. A build or CSS comparison does not establish runtime compatibility.
+Follow [the build and validation instructions](AGENTS.md#build-and-development). For appearance-preserving work, compare a fresh compiled baseline and verify affected views in Discord.
 
 ## Report problems
 

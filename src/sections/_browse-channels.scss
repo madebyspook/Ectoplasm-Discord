@@ -22,9 +22,18 @@
     @include mixins.glass-panel();
 }
 
+/* Browse Channels search field */
+#app-mount #{classes.$browse-channels-chat} #{classes.$page-body} > #{classes.$browse-channels-header} #{classes.$input-surface} {
+    @include mixins.glass-panel();
+}
+
 /* Channel rows */
 #app-mount #{classes.$browse-channels-chat} #{classes.$browse-channels-channel-row} {
     background: var(--spook-glass-dark) !important;
+}
+
+#app-mount #{classes.$browse-channels-chat} #{classes.$browse-channels-channel-row}:not(#{classes.$browse-channels-channel-row-disabled}):is(:hover, :focus-within) {
+    background: var(--spook-background-select) !important;
 }
 
 /* Channel names */
