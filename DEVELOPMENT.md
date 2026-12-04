@@ -3,15 +3,13 @@
 Use Node.js 22 or newer and npm. Install BetterDiscord before testing in Discord.
 
 ## Commands
-
-| Command | Purpose |
-| --- | --- |
-| `npm ci` | Install the locked dependencies. |
-| `npm run watch -- --dev` | Watch for changes and update the installed development theme on macOS. |
-| `npm run watch -- --dev --themes-dir "<path>"` | Use an existing BetterDiscord themes folder on any platform. |
-| `npm run build` | Generate the public loader and stylesheet. |
-| `npm run release:check` | Check generated files and run builder tests. |
-| `⌘ + ⌥ + I` | Open Discord DevTools on macOS when enabled. |
+```sh
+npm ci                                           # Install locked dependencies
+npm run watch -- --dev                           # Live development preview on macOS
+npm run watch -- --dev --themes-dir "<path>"     # Live preview with a custom themes directory
+npm run build                                    # Generate public loader and stylesheet
+npm run release:check                            # Validate generated files and run builder tests
+```
 
 ## Set up local testing
 
