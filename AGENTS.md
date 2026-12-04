@@ -1,51 +1,48 @@
-# Ectoplasm — Agent Instructions
+# Ectoplasm Discord
 
-Ectoplasm is a BetterDiscord theme with dark translucent surfaces, customizable accents, and neon glow effects. Preserve its existing appearance and functionality unless explicitly requested otherwise.
+A custom BetterDiscord theme within the Made by Spook ecosystem, featuring dark translucent surfaces, customizable accents, and neon glow.
 
-## Source and Distribution
+## Architecture
 
-- `src/main.scss` is the authoritative, ordered SCSS entry point. Preserve its module order.
-- `src/abstracts/` contains CSS custom properties, configuration, and shared Sass mixins.
-- `src/sections/` groups styles by Discord interface area.
-- `package.json` supplies production metadata. Keep its version synchronized with `package-lock.json`.
-- `scripts/build.mjs` generates the root `Ectoplasm.theme.css` loader and the hosted `dist/Ectoplasm.css` stylesheet. Never edit generated CSS manually.
-- Preserve the remote-loader architecture, public filenames, and GitHub Pages URLs unless explicitly requested otherwise.
-- A release tag does not freeze the remotely hosted stylesheet.
+- `src/main.scss` — Ordered SCSS entry point. Preserve module order.
+- `src/abstracts/` — Design tokens, configuration, and shared mixins.
+- `src/abstracts/_classes.scss` — Semantic aliases for generated Discord classes.
+- `src/sections/` — Styling grouped by Discord interface area.
+- `src/loader.scss` — SCSS entry point for the loader's user configuration.
+- `scripts/build.mjs` — Production and development theme generation.
+- `Ectoplasm.theme.css` — Generated remote theme loader.
+- `dist/Ectoplasm.css` — Generated hosted stylesheet.
 
 ## Styling
 
-- Scope selectors to the intended Discord interface area. Avoid unintended changes to specificity, declaration order, `!important`, and cascade behavior.
-- Preserve existing `--spook-*` variable names and their distinct purposes. Similar values do not make variables interchangeable.
-- Reuse existing Sass mixins where appropriate. Avoid abstractions that add complexity without meaningful benefit.
-- Preserve BackgroundManager integration, wallpaper configuration, and macOS Vibrancy behavior unless explicitly requested otherwise.
-- Inspect the live Discord DOM, relevant states, and winning computed styles before changing a selector. Prefer stable identifiers where reliable. Define generated class names as semantic aliases in `src/abstracts/_classes.scss` and keep rules in the owning `src/sections/` module.
-- Check that selectors match the intended elements without catching neighboring components. After reloading the development theme, verify the original interaction, including real pointer movement for hover states.
-- Keep [docs/COVERAGE.md](docs/COVERAGE.md) limited to outstanding styling gaps, unverified states, and blocked checks. Include a short reproduction path or prerequisite when useful and remove resolved items.
-- Preserve Collapsible UI's standard expanded panels and blurred temporary overlays. Verify the collapsed and permanently expanded states, then use pointer movement to check the overlay's reveal and dismissal.
+- Preserve the established visual identity, layout, and behavior unless explicitly requested otherwise.
+- Preserve semantically distinct `--spook-*` variables and reuse existing mixins.
+- Scope selectors to their intended interface area. Avoid unintended changes to specificity, declaration order, `!important`, and cascade behavior.
+- Inspect the live Discord DOM, relevant states, and winning computed styles before changing selectors. Prefer stable identifiers where reliable and define generated classes as semantic aliases.
+- Keep styling rules in their owning section and verify selectors do not affect neighboring components.
+- Preserve BackgroundManager integration, wallpaper configuration, and macOS Vibrancy.
+- Preserve Collapsible UI's permanently expanded panels and blurred temporary overlays.
 
-## Build and Development
+## Development
 
 - Use the existing local Dart Sass dependency.
-- `npm run build` generates the production loader and stylesheet without installing them into BetterDiscord.
-- `npm run build -- --watch --dev` watches source changes and updates the installed `EctoplasmDev.theme.css`.
-- Write the installed development theme in place, never through atomic replacement. BetterDiscord may unload atomically replaced theme files.
-- Repository-generated outputs may use atomic replacement.
-- `npm run check` is read-only and verifies generated outputs and metadata consistency.
+- Preserve the remote-loader architecture, public filenames, and GitHub Pages URLs.
+- Write the installed development theme in place. Atomic replacement can cause BetterDiscord to unload it. Repository-generated outputs may use atomic replacement.
 - Use temporary fixtures for tooling tests, never the user's actual BetterDiscord themes directory.
-- When preserving appearance is essential, compare compiled CSS against a baseline, excluding only metadata and comment differences.
+- Both regular and development builds regenerate the public artifacts from the current source configuration. Build public artifacts for release with shipped defaults, excluding personal wallpaper overrides.
+- Production metadata comes from `package.json`. Keep its version in sync with `package-lock.json`.
+- See [DEVELOPMENT.md](DEVELOPMENT.md) for manual setup and testing.
 
-## Documentation and Distribution
+## Validation
 
-- Keep end-user installation instructions separate from contributor setup.
-- Build public artifacts with the shipped defaults. Keep personal wallpaper overrides out of release source and generated CSS.
-- Keep `README.md`, `CONTRIBUTING.md`, and GitHub templates consistent with the actual project behavior.
-- Do not invent screenshots, compatibility results, release notes, or release history.
-- Do not choose or add a license without an explicit owner decision.
-- Do not change GitHub Pages configuration, repository settings, or hosting infrastructure without explicit permission.
-- Do not claim Discord runtime compatibility or visual verification without testing the live client.
+- Use `npm run build` for generation and `npm run check` to validate generated outputs and metadata without rewriting repository files.
+- After reloading the development theme, verify affected interactions in the live Discord client, including actual pointer movement for hover states.
+- When changing Collapsible UI, verify collapsed and permanently expanded states, then use pointer movement to check temporary overlay reveal and dismissal.
+- For appearance-preserving refactors, compare compiled CSS against a baseline, excluding metadata and comment differences.
+- Keep [COVERAGE.md](COVERAGE.md) limited to outstanding styling gaps, unverified states, and blocked checks. Include short reproduction steps or prerequisites where useful and remove verified resolved items.
 
-## Handoff
+## Distribution
 
-- Report any remaining Discord-specific visual checks or manual steps.
-- Distinguish automated build results from actual Discord runtime testing.
-- Ask before making decisions that significantly affect the theme's appearance, architecture, or distribution.
+- A release tag does not freeze the remotely hosted stylesheet.
+- Do not change repository settings, hosting infrastructure, or GitHub Pages configuration without explicit approval.
+- Do not choose or add a license without explicit approval.
