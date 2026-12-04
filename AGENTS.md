@@ -30,12 +30,12 @@ A custom BetterDiscord theme within the Made by Spook ecosystem, featuring dark 
 - Write the installed development theme in place. Atomic replacement can cause BetterDiscord to unload it. Repository-generated outputs may use atomic replacement.
 - Use temporary fixtures for tooling tests, never the user's actual BetterDiscord themes directory.
 - Both regular and development builds regenerate the public artifacts from the current source configuration. Build public artifacts for release with shipped defaults, excluding personal wallpaper overrides.
-- Production metadata comes from `package.json`. Keep its version in sync with `package-lock.json`.
+- Version references: `package.json`, `package-lock.json`.
 - See [DEVELOPMENT.md](DEVELOPMENT.md) for manual setup and testing.
 
 ## Validation
 
-- Use `npm run build` for generation and `npm run check` to validate generated outputs and metadata without rewriting repository files.
+- Use `npm run build` for generation and `npm run check` for read-only validation of generated outputs and metadata. Run applicable checks once after completing changes.
 - After reloading the development theme, verify affected interactions in the live Discord client, including actual pointer movement for hover states.
 - When changing Collapsible UI, verify collapsed and permanently expanded states, then use pointer movement to check temporary overlay reveal and dismissal.
 - For appearance-preserving refactors, compare compiled CSS against a baseline, excluding metadata and comment differences.
@@ -44,5 +44,5 @@ A custom BetterDiscord theme within the Made by Spook ecosystem, featuring dark 
 ## Distribution
 
 - A release tag does not freeze the remotely hosted stylesheet.
-- Do not change repository settings, hosting infrastructure, or GitHub Pages configuration without explicit approval.
+- Do not change hosting infrastructure or GitHub Pages configuration without explicit approval.
 - Do not choose or add a license without explicit approval.
