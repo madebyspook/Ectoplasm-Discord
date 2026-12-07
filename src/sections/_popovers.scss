@@ -45,7 +45,6 @@ $highlighted-menu-item: "#{$non-destructive-menu-item}:is(:hover, #{classes.$men
 
 /* Forum channel hover preview: retain its existing glass and add blur. */
 #app-mount #{classes.$channel-thread-popout}#{classes.$voice-call-invite-popover} {
-    --spook-muted: var(--spook-secondary);
     @include mixins.backdrop-blur();
 }
 

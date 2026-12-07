@@ -6,6 +6,50 @@
  * @source https://github.com/madebyspook/Ectoplasm-Discord
  * @updateUrl https://madebyspook.github.io/Ectoplasm-Discord/Ectoplasm.theme.css
  */
+:root {
+  --color-electric: #3C86FF;
+  --color-electric-light: #80B0FF;
+  --color-cosmic: #4545D9;
+  --color-cosmic-light: #9C9CFA;
+  --color-ice: #00D9F5;
+  --color-ice-light: #8ACED7;
+  --color-plasma: #F044C8;
+  --color-plasma-light: #FF99E7;
+  --color-neon: #D6E5FF;
+  --dark-background-primary: #0F0F14;
+  --dark-background-secondary: #131620;
+  --dark-background-tertiary: #171B27;
+  --dark-background-input: #0F0F14;
+  --dark-text-primary: #CCDCF5;
+  --dark-text-secondary: #6A7C99;
+  --dark-text-muted: #4F6180;
+  --dark-border-default: #25355B;
+  --dark-interaction-default: #1B2336;
+  --dark-interaction-strong: #293551;
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 16px;
+  --radius-panel: 20px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --glass-opacity-light: 10%;
+  --glass-opacity-medium: 72%;
+  --glass-opacity-heavy: 94%;
+  --glass-blur-small: 8px;
+  --glass-blur-medium: 12px;
+  --glass-blur-large: 16px;
+  --glass-clear-color: #D6E5FF;
+  --glass-clear-opacity: 14%;
+  --glass-clear-blur: 3px;
+  --shadow-raised: 0 .75rem 2rem color-mix(in srgb, #0F0F14 65%, transparent);
+  --glow-box-default: 0 0 3px 1px #3C86FFCC, 0 0 8px 0.5px #3C86FF80, 0 0 14px #3C86FF40;
+  --glow-box-strong: 0 0 3px 1px #3C86FF, 0 0 8px 2px #3C86FFCC, 0 0 16px 4px #3C86FF88, 0 0 28px 6px #3C86FF44;
+  --glow-text-default: 0 0 3px #3C86FFCC, 0 0 8px #3C86FF80, 0 0 14px #3C86FF40;
+  --glow-text-strong: 0 0 3px #3C86FF, 0 0 8px #3C86FFCC, 0 0 16px #3C86FF88, 0 0 28px #3C86FF44;
+  --glow-drop-default: drop-shadow(0 0 1.5px #3C86FFCC) drop-shadow(0 0 4px #3C86FF80) drop-shadow(0 0 7px #3C86FF40);
+  --glow-drop-strong: drop-shadow(0 0 1.5px #3C86FF) drop-shadow(0 0 4px #3C86FFCC) drop-shadow(0 0 8px #3C86FF88) drop-shadow(0 0 14px #3C86FF44);
+}
+
 /* Shared by the hosted stylesheet and the downloadable loader. */
 
 /* ============================================================
@@ -13,7 +57,15 @@
    ============================================================ */
 
 :root {
-  /* background */
+  /* Accent and text defaults */
+  --spook-accent: var(--color-electric);
+  --spook-neon: var(--color-neon);
+  --spook-primary: var(--dark-text-primary);
+  --spook-secondary: var(--dark-text-secondary);
+  --spook-muted: var(--dark-text-muted);
+  --spook-bg-gradient-upper: var(--dark-background-primary);
+  --spook-bg-gradient-lower: var(--dark-background-primary);
+
   --spook-background-select: rgba(from var(--spook-accent) r g b / 0.2);
   --spook-background-color:
       linear-gradient(
@@ -23,18 +75,19 @@
 
   /* Glass appearance */
   --spook-glass-filter:
-      blur(8px)
+      blur(var(--glass-blur-small))
       saturate(1.25);
   --spook-glass-dark: rgb(from color-mix(in srgb, var(--spook-accent) 7%, black) r g b / 0.2);
-  --spook-glass-light: rgb(from color-mix(in srgb, var(--spook-accent) 25%, white) r g b / 0.14);
+  --spook-glass-light: rgb(from color-mix(in srgb, var(--spook-accent) 25%, white) r g b / var(--glass-clear-opacity));
   --spook-glass-card: color-mix(in srgb, var(--spook-glass-light) 95%, white);
   --spook-glass-card-hover: color-mix(in srgb, var(--spook-glass-card) 75%, var(--spook-accent));
   --spook-glass-border: 1px solid rgb(from color-mix(in srgb, var(--spook-accent) 20%, white) r g b / 0.32);
   --spook-glass-border-radius: 12px;
+  --spook-glass-edge-shadow: rgb(from color-mix(in srgb, var(--spook-accent) 12%, black) r g b / 0.20);
   --spook-glass-box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.65),
       inset 1px 0 0 rgba(255, 255, 255, 0.22),
-      inset -1px 0 0 rgb(from color-mix(in srgb, var(--spook-accent) 12%, black 88%) r g b / 0.20),
+      inset -1px 0 0 var(--spook-glass-edge-shadow),
       inset 0 0 0 1px rgba(255, 255, 255, 0.10),
       0 1px 3px rgba(0, 0, 0, 0.24),
       0 0 12px rgba(from var(--spook-accent) r g b / 0.30),
@@ -70,27 +123,26 @@
 }
 
 
-/* Emit after the defaults so the solid option can disable the wallpaper tint. */
+/* Apply local overrides after the defaults. */
 /* ============================================================
    USER CONFIGURATION
    Edit these values in your downloaded Ectoplasm.theme.css.
    Replacing that file may overwrite your customizations.
    ============================================================ */
 :root {
-  /* Accent color */
-  --spook-accent: #3C86ff;
-  --spook-neon: #C5DAFF;
+  /* Uncomment and edit any color to override the theme default. */
+  /* --spook-accent: #3C86FF; */
+  /* --spook-neon: #D6E5FF; */
 
-  /* Background Colors */
-  --spook-bg-primary: #15171c;
-  --spook-bg-gradient-upper: var(--spook-bg-primary);
-  --spook-bg-gradient-lower: var(--spook-bg-primary);
+  /* Wallpaper tint colors */
+  /* --spook-bg-gradient-upper: #0F0F14; */
+  /* --spook-bg-gradient-lower: #0F0F14; */
   --spook-bg-darken-factor: 0;
 
-  /* Text and Icon Colors */
-  --spook-primary: #BBD0F2;
-  --spook-secondary: #6A7C99;
-  --spook-muted: #4F6180; /* Unused */
+  /* Text and icon colors */
+  /* --spook-primary: #CCDCF5; */
+  /* --spook-secondary: #6A7C99; */
+  /* --spook-muted: #4F6180; */
 
   /* Background: enable ONE option below. Background Manager, or Custom Disabling all enables Vibrancy on Mac OS */
   /* --spook-background-image: var(--bgm-url);  */
@@ -1562,7 +1614,7 @@ body,
 /* Forum Post Cards Hover */
 #app-mount .mainCard_BkGrJJ:hover {
   background: var(--spook-glass-card-hover) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 1px 0 0 rgba(255, 255, 255, 0.22), inset -1px 0 0 rgba(5, 15, 30, 0.2), 0 0 14px rgba(from var(--spook-accent) r g b/0.45), 0 0 30px rgba(from var(--spook-accent) r g b/0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 1px 0 0 rgba(255, 255, 255, 0.22), inset -1px 0 0 var(--spook-glass-edge-shadow), 0 0 14px rgba(from var(--spook-accent) r g b/0.45), 0 0 30px rgba(from var(--spook-accent) r g b/0.2) !important;
 }
 
 
@@ -2128,7 +2180,6 @@ body,
 
 /* Forum channel hover preview: retain its existing glass and add blur. */
 #app-mount .popout_j5xNzb.popover_81IzEA {
-  --spook-muted: var(--spook-secondary);
   backdrop-filter: var(--spook-glass-filter);
   -webkit-backdrop-filter: var(--spook-glass-filter);
 }

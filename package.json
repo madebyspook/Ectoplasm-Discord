@@ -14,9 +14,13 @@
   },
   "license": "UNLICENSED",
   "scripts": {
+    "prebuild": "node scripts/fetch-brand.mjs",
     "build": "node scripts/build.mjs",
+    "prewatch": "node scripts/fetch-brand.mjs",
     "watch": "node scripts/build.mjs --watch --dev",
+    "precheck": "node scripts/fetch-brand.mjs",
     "check": "node scripts/build.mjs --check",
+    "pretest": "node scripts/fetch-brand.mjs",
     "test": "node --test",
     "release:check": "npm run check && npm test"
   },

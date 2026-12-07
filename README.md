@@ -15,8 +15,8 @@ A dark BetterDiscord theme featuring translucent glass surfaces, electric blue a
 
 Open `Ectoplasm.theme.css` in a text editor or BetterDiscord's theme editor to customize its appearance.
 
-- Change `--spook-accent` to customize the accent color.
-- Set `--spook-bg-primary` for a solid background, or uncomment one `--spook-background-image` option for a custom or BackgroundManager wallpaper.
+- Uncomment and edit `--spook-accent` or `--spook-neon` to customize highlights. Use `--spook-primary`, `--spook-secondary`, and `--spook-muted` for text and icon colors.
+- Uncomment one `--spook-background-image` option for a custom or BackgroundManager wallpaper. For a tint, raise `--spook-bg-darken-factor` above zero and optionally set `--spook-bg-gradient-upper` and `--spook-bg-gradient-lower`.
 - For **macOS Vibrancy**, leave both wallpaper options commented out. In BetterDiscord's Window Preferences, enable **Transparency** and select a macOS Vibrancy effect, then restart Discord. The desktop can show through transparent areas, and CollapsibleUI's temporary overlays lose their blur in this mode.
 - Use BetterDiscord's Custom CSS to adjust other theme variables.
 

@@ -14,6 +14,8 @@ async function withFixture(callback) {
     for (const path of ['src', 'scripts', 'package.json', 'package-lock.json']) {
       cpSync(join(root, path), join(directory, path), { recursive: true });
     }
+    mkdirSync(join(directory, '.generated'));
+    cpSync(join(root, '.generated/brand.css'), join(directory, '.generated/brand.css'));
     // Reuse installed dependencies without installing or changing the real project.
     symlinkSync(join(root, 'node_modules'), join(directory, 'node_modules'), 'junction');
     await callback(directory);
@@ -132,15 +134,19 @@ test('check detects either stale artifact and missing files without repairing th
   });
 });
 
-test('shared configuration and package metadata reach both artifacts without bypassing check', async () => {
+test('Brand tokens, shared configuration, and metadata reach both artifacts without bypassing check', async () => {
   await withFixture(directory => {
     assert.equal(run(directory).status, 0);
     const before = outputs(directory);
-    const configuration = join(directory, 'src/abstracts/_configuration.scss');
-    writeFileSync(configuration, readFileSync(configuration, 'utf8').replace(/--spook-accent:\s*[^;]+;/, '--spook-accent: #ff00ff;'));
+    const brand = join(directory, '.generated/brand.css');
+    writeFileSync(brand, readFileSync(brand, 'utf8').replace(/--color-neon:\s*[^;]+;/, '--color-neon: #f0ab12;'));
     assert.equal(run(directory, '--check').status, 1);
-    assert.deepEqual(outputs(directory), before, 'Checking changed configuration must not rewrite either artifact.');
+    assert.deepEqual(outputs(directory), before, 'Checking changed Brand tokens must not rewrite either artifact.');
 
+    const configuration = join(directory, 'src/abstracts/_configuration.scss');
+    writeFileSync(configuration, readFileSync(configuration, 'utf8')
+      .replace(/\/\/ --spook-accent:[^;]+;/, '--spook-accent: #ff00ff;')
+      .replace('--spook-bg-darken-factor: 0;', '--spook-bg-darken-factor: 0.4;'));
     const pkg = JSON.parse(contents(directory, 'package.json'));
     const lock = JSON.parse(contents(directory, 'package-lock.json'));
     pkg.version = lock.version = lock.packages[''].version = '9.8.7';
@@ -151,9 +157,16 @@ test('shared configuration and package metadata reach both artifacts without byp
       const file = contents(directory, path);
       assert.equal((file.match(/@name /g) || []).length, 1);
       assert.ok(file.includes('@version 9.8.7'));
-      assert.ok(file.includes('--spook-accent: #ff00ff;'));
+      assert.match(file, /^\s*--spook-accent: #ff00ff;/m);
+      assert.ok(file.includes('--spook-bg-darken-factor: 0.4;'));
     }
+    const css = contents(directory, 'dist/Ectoplasm.css');
+    assert.match(css, /--color-neon: #f0ab12;/i);
+    assert.match(css, /--spook-neon: var\(--color-neon\);/);
+    assert.match(css, /color: var\(--spook-neon\)/);
+    assert.ok(css.indexOf('--spook-accent: var(--color-electric);') < css.indexOf('--spook-accent: #ff00ff;'));
     const loader = contents(directory, 'Ectoplasm.theme.css');
+    assert.doesNotMatch(loader, /--color-neon:/);
     assert.equal((loader.match(/@import /g) || []).length, 1);
     assert.ok(loader.indexOf('@import') < loader.indexOf(':root'), 'User configuration must follow the imported defaults.');
     assert.equal(run(directory, '--check').status, 0);
@@ -238,6 +251,8 @@ test('watch recovers from errors, detects metadata and file changes, and writes 
       const dev = readFileSync(installed, 'utf8');
       assert.equal((dev.match(/@name /g) || []).length, 1);
       assert.match(dev, /^\/\*\*\n \* @name EctoplasmDev\n/);
+      assert.match(dev, /--color-electric: #[\da-f]+;/i);
+      assert.match(dev, /--spook-accent: var\(--color-electric\);/);
       assert.equal(dev.includes('@updateUrl'), false);
       assert.equal(dev.includes('@import'), false);
 
