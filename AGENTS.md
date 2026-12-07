@@ -29,7 +29,8 @@ A custom BetterDiscord theme within the Made by Spook ecosystem, featuring dark 
 - Preserve the remote-loader architecture, public filenames, and GitHub Pages URLs.
 - Write the installed development theme in place. Atomic replacement can cause BetterDiscord to unload it. Repository-generated outputs may use atomic replacement.
 - Use temporary fixtures for tooling tests, never the user's actual BetterDiscord themes directory.
-- Both regular and development builds regenerate the public artifacts from the current source configuration. Build public artifacts for release with shipped defaults, excluding personal wallpaper overrides.
+- Both regular and development builds regenerate the public artifacts from the current source configuration.
+- Keep the uncommented `--spook-background-image: var(--bgm-url);` declaration in `src/abstracts/_configuration.scss` local. Before pushing, verify the outgoing diff excludes the active override in both the source configuration and the generated public CSS. Build public artifacts for release with the shipped defaults.
 - Version references: `package.json`, `package-lock.json`.
 - See [DEVELOPMENT.md](DEVELOPMENT.md) for manual setup and testing.
 
