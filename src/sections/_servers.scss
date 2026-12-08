@@ -11,7 +11,7 @@
 /* Server list unread and selected indicators */
 #app-mount #{classes.$server-pill-wrapper} #{classes.$guild-pill-item}#{classes.$server-pill-visible} {
     background-color: var(--spook-accent) !important;
-    filter: var(--glow-drop-strong);
+    filter: var(--brand-glow-drop-strong);
 }
 
 /* Server Notification */

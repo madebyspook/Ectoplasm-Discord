@@ -83,5 +83,5 @@
 #app-mount #{classes.$search-popout-item-container}:is(:hover, [aria-selected="true"]) [data-text-variant],
 #app-mount #{classes.$search-popout-item-container}:is(:hover, [aria-selected="true"]) #{classes.$search-non-text} {
     @include mixins.glow-text();
-    filter: var(--glow-drop-strong);
+    filter: var(--brand-glow-drop-strong);
 }

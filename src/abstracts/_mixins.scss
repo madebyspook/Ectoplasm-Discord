@@ -18,7 +18,7 @@
     background-size: cover;
     background-repeat: no-repeat;
 
-    filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+    filter: blur(var(--brand-glass-milky-blur)) saturate(var(--brand-glass-milky-saturation));
 }
 
 @mixin wallpaper-host {
@@ -30,24 +30,24 @@
 // Glass
 
 @mixin glass-panel() {
-    background: rgb(from var(--glass-milky-fill-color) r g b / var(--glass-milky-fill-opacity)) !important;
-    border: 1px solid rgb(from var(--glass-milky-border-color) r g b / var(--glass-milky-border-opacity)) !important;
-    border-radius: var(--radius-medium);
+    background: rgb(from var(--brand-glass-milky-fill-color) r g b / var(--brand-glass-milky-fill-opacity)) !important;
+    border: 1px solid rgb(from var(--brand-glass-milky-border-color) r g b / var(--brand-glass-milky-border-opacity)) !important;
+    border-radius: var(--brand-radius-medium);
     box-shadow:
-        inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b / 1),
-        inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b / 0.25),
+        inset 0 1px 0 rgba(from var(--brand-glass-milky-border-color) r g b / 1),
+        inset 1px 0 0 rgba(from var(--brand-glass-milky-border-color) r g b / 0.25),
         0 1px 3px rgba(0, 0, 0, 0.25),
         0 0 12px rgba(from var(--spook-accent) r g b / 0.30),
         0 0 24px rgba(from var(--spook-accent) r g b / 0.12) !important;
     
-    $filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+    $filter: blur(var(--brand-glass-milky-blur)) saturate(var(--brand-glass-milky-saturation));
     backdrop-filter: $filter;
     -webkit-backdrop-filter: $filter;
     }
 
 @mixin glass-panel-dark {
-    background: rgb(from var(--glass-dark-fill-color) r g b / var(--glass-dark-fill-opacity)) !important;
-    $filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+    background: rgb(from var(--brand-glass-dark-fill-color) r g b / var(--brand-glass-dark-fill-opacity)) !important;
+    $filter: blur(var(--brand-glass-dark-blur)) saturate(var(--brand-glass-dark-saturation));
     backdrop-filter: $filter;
     -webkit-backdrop-filter: $filter;
 }
@@ -56,17 +56,17 @@
 
 @mixin glow-icon() {
     color: var(--spook-neon) !important;
-    filter: var(--glow-drop-strong) !important;
+    filter: var(--brand-glow-drop-strong) !important;
 }
 
 @mixin glow-text() {
     color: var(--spook-neon) !important;
-    text-shadow: var(--glow-text-strong);
+    text-shadow: var(--brand-glow-text-strong);
 }
 
 @mixin glow-accent() {
     color: var(--spook-accent) !important;
-    text-shadow: var(--glow-text-default);
+    text-shadow: var(--brand-glow-text-default);
 }
 
 @mixin glow-connector {
@@ -80,8 +80,8 @@
 
 @mixin notification-badge {
     background-color: var(--spook-neon) !important;
-    box-shadow: var(--glow-box-strong);
-    filter: var(--glow-drop-default);
+    box-shadow: var(--brand-glow-box-strong);
+    filter: var(--brand-glow-drop-default);
     text-shadow:
         0 1px 3px rgba(0, 0, 0, 1),
         0 0 5px rgba(0, 0, 0, 0.9) !important;

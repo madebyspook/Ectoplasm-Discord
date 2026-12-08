@@ -19,7 +19,7 @@
 /* speaking character */    
 #app-mount #{classes.$voice-user-name-speaking} {
     @include mixins.glow-text();
-    filter: var(--glow-drop-default);
+    filter: var(--brand-glow-drop-default);
 }
 
 /* Voice-channel text chat panel */

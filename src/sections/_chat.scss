@@ -129,7 +129,7 @@
 #app-mount #{classes.$reaction}#{classes.$reaction-me} {
     @include mixins.glow-text();
     border-color: var(--spook-accent);
-    box-shadow: var(--glow-box-default);
+    box-shadow: var(--brand-glow-box-default);
 }
 
 /* Own reaction: accent count */
@@ -210,13 +210,13 @@
 #app-mount #{classes.$divider}#{classes.$divider-unread} #{classes.$divider-date} {
     @include mixins.glass-panel();
     color: var(--spook-neon) !important;
-    filter: var(--glow-drop-default);
+    filter: var(--brand-glow-drop-default);
 }
 
 /* Unread Divider: Right "New" Label */
 #app-mount #{classes.$unread-pill} {
     background-color: var(--spook-neon) !important;
-    box-shadow: var(--glow-box-strong);
+    box-shadow: var(--brand-glow-box-strong);
     color: var(--spook-accent) !important;
     text-shadow:
         0 0px 5px rgba(0, 0, 0, 0),
@@ -243,7 +243,7 @@
 /* Jump to present button */
 #app-mount #{classes.$jump-to-present-bar} #{classes.$button-v2} {
     background: var(--spook-accent) !important;
-    box-shadow: var(--glow-box-strong) !important;
+    box-shadow: var(--brand-glow-box-strong) !important;
 }
 
 
@@ -286,7 +286,7 @@
 /* Winning poll answer frame */
 #app-mount #{classes.$poll-container} #{classes.$poll-answer}#{classes.$chat-victor-styles} #{classes.$poll-answer-inner} {
     border: 1px solid var(--spook-accent) !important;
-    box-shadow: var(--glow-box-default) !important;
+    box-shadow: var(--brand-glow-box-default) !important;
 }
 
 /* Winning poll answer percentage fill */
