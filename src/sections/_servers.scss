@@ -11,7 +11,7 @@
 /* Server list unread and selected indicators */
 #app-mount #{classes.$server-pill-wrapper} #{classes.$guild-pill-item}#{classes.$server-pill-visible} {
     background-color: var(--spook-accent) !important;
-    filter: var(--spook-glow-filter-strong);
+    filter: var(--glow-drop-strong);
 }
 
 /* Server Notification */
@@ -22,9 +22,4 @@
 /* Server folder settings */
 #app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$server-folder-color-control}) {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
-}
-
-#app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$server-folder-color-control}) #{classes.$input-wrapper} {
-    background-color: var(--spook-glass-dark) !important;
 }

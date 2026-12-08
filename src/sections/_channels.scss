@@ -13,19 +13,18 @@
 
 /* Channel List Background */
 #app-mount #{classes.$channels-container} {
-    background: var(--spook-glass-dark) !important;
+    @include mixins.glass-panel-dark();
     margin-bottom: 20px !important;
 }
 
 /* CollapsibleUI floating channel list */
 :where(:root:has(bd-styles > #CollapsibleUI-channelList_float)) #app-mount #{classes.$channels-sidebar-list} > #{classes.$channels-container} {
-    @include mixins.backdrop-blur();
+    @include mixins.glass-panel-dark();
 }
 
 /* User status and settings panel */
 #app-mount #{classes.$channels-user-panels} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Boost goal track */
@@ -48,7 +47,7 @@
 /* Server header hover */
 #app-mount #{classes.$channels-header-guild-dropdown}:hover #{classes.$channels-header-children} svg,
 #app-mount #{classes.$channels-header-invite-button}:hover {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }
 
 /* Default channel names; unread, selected and hover colors follow below. */
@@ -72,7 +71,7 @@
 /* Unread channel Glow */
 #app-mount #{classes.$channels-container} #{classes.$channel-wrapper-unread} #{classes.$channel-name},
 #app-mount #{classes.$channels-container} #{classes.$channel-wrapper-unread} #{classes.$channel-icon} {
-    filter: var(--spook-glow-filter-strong);
+    filter: var(--glow-drop-default);
 }
 
 /* Selected & hovered channel rows: background and glow */
@@ -83,8 +82,9 @@
 #app-mount #{classes.$channels-container} #{classes.$channel-wrapper-selected} #{classes.$channel-link},
 #app-mount #{classes.$channels-container} #{classes.$channel-wrapper}:hover #{classes.$channel-icon},
 #app-mount #{classes.$channels-container} #{classes.$channel-wrapper}:hover #{classes.$channel-link} {
-    @include mixins.selection-highlight();
-    filter: var(--spook-glow-filter-weak);
+    background: var(--spook-background-select) !important;
+    @include mixins.glow-text();
+    filter: drop-shadow(0 0 4px rgba(from var(--spook-accent) r g b / 0.5));
 }
 
 /* Selected & hovered channel names */
@@ -104,8 +104,8 @@
 /* Hovered category name and collapse arrow */
 #app-mount #{classes.$channels-container} #{classes.$category-container-default}:hover #{classes.$category-name},
 #app-mount #{classes.$channels-container} #{classes.$category-container-default}:hover #{classes.$category-icon} {
-    @include mixins.glowing-text();
-    filter: var(--spook-glow-filter-weak);
+    @include mixins.glow-text();
+    filter: var(--glow-drop-default);
 }
 
 /* Unread Indicator */

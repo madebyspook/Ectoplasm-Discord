@@ -1,11 +1,62 @@
 /**
  * @name Ectoplasm
  * @author Made By Spook
- * @version 1.4.11
+ * @version 1.5.0
  * @description A sleek, near-black Discord theme with icy blue accents and optional blurred backgrounds for a translucent, glass-like appearance.
  * @source https://github.com/madebyspook/Ectoplasm-Discord
  * @updateUrl https://madebyspook.github.io/Ectoplasm-Discord/Ectoplasm.theme.css
  */
+:root {
+  --color-electric: #3C86FF;
+  --color-electric-light: #80B0FF;
+  --color-cosmic: #4545D9;
+  --color-cosmic-light: #9C9CFA;
+  --color-ice: #00D9F5;
+  --color-ice-light: #8ACED7;
+  --color-plasma: #F044C8;
+  --color-plasma-light: #FF99E7;
+  --color-neon: #D6E5FF;
+  --dark-background-primary: #0F0F14;
+  --dark-background-secondary: #131620;
+  --dark-background-tertiary: #171B27;
+  --dark-background-input: #0F0F14;
+  --dark-text-primary: #CCDCF5;
+  --dark-text-secondary: #6A7C99;
+  --dark-text-muted: #4F6180;
+  --dark-border-default: #25355B;
+  --dark-interaction-default: #1B2336;
+  --dark-interaction-strong: #293551;
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --radius-large: 18px;
+  --radius-pill: 999px;
+  --glass-clear-blur: 3px;
+  --glass-clear-saturation: 1.25;
+  --glass-clear-fill-color: #D6E5FF;
+  --glass-clear-fill-opacity: 0%;
+  --glass-clear-border-color: #D6E5FF;
+  --glass-clear-border-opacity: 14%;
+  --glass-milky-blur: 8px;
+  --glass-milky-saturation: 1.25;
+  --glass-milky-fill-color: #D6E5FF;
+  --glass-milky-fill-opacity: 14%;
+  --glass-milky-border-color: #D6E5FF;
+  --glass-milky-border-opacity: 32%;
+  --glass-dark-blur: 8px;
+  --glass-dark-saturation: 1.25;
+  --glass-dark-fill-color: #0F0F14;
+  --glass-dark-fill-opacity: 14%;
+  --glass-dark-border-color: #0F0F14;
+  --glass-dark-border-opacity: 14%;
+  --shadow-raised: 0 .75rem 2rem color-mix(in srgb, #0F0F14 65%, transparent);
+  --glow-box-default: 0 0 3px 1px #3C86FFCC, 0 0 8px 0.5px #3C86FF80, 0 0 14px #3C86FF40;
+  --glow-box-strong: 0 0 3px 1px #3C86FF, 0 0 8px 2px #3C86FFCC, 0 0 16px 4px #3C86FF88, 0 0 28px 6px #3C86FF44;
+  --glow-text-default: 0 0 3px #3C86FFCC, 0 0 8px #3C86FF80, 0 0 14px #3C86FF40;
+  --glow-text-strong: 0 0 3px #3C86FF, 0 0 8px #3C86FFCC, 0 0 16px #3C86FF88, 0 0 28px #3C86FF44;
+  --glow-drop-default: drop-shadow(0 0 1.5px #3C86FFCC) drop-shadow(0 0 4px #3C86FF80) drop-shadow(0 0 7px #3C86FF40);
+  --glow-drop-strong: drop-shadow(0 0 1.5px #3C86FF) drop-shadow(0 0 4px #3C86FFCC) drop-shadow(0 0 8px #3C86FF88) drop-shadow(0 0 14px #3C86FF44);
+}
+
 /* Shared by the hosted stylesheet and the downloadable loader. */
 
 /* ============================================================
@@ -13,84 +64,47 @@
    ============================================================ */
 
 :root {
-  /* background */
-  --spook-background-select: rgba(from var(--spook-accent) r g b / 0.2);
-  --spook-background-color:
-      linear-gradient(
-          rgba(from var(--spook-bg-gradient-upper) r g b / var(--spook-bg-darken-factor)),
-          rgba(from var(--spook-bg-gradient-lower) r g b / var(--spook-bg-darken-factor))
-      );
+  /* Accent and text defaults */
+  --spook-accent: var(--color-electric);
+  --spook-neon: var(--color-neon);
+  --spook-primary: var(--dark-text-primary);
+  --spook-secondary: var(--dark-text-secondary);
+  --spook-muted: var(--dark-text-muted);
+  --spook-bg-gradient-upper: var(--dark-background-primary);
+  --spook-bg-gradient-lower: var(--dark-background-primary);
 
-  /* Glass appearance */
-  --spook-glass-filter:
-      blur(8px)
-      saturate(1.25);
-  --spook-glass-dark: rgb(from color-mix(in srgb, var(--spook-accent) 7%, black) r g b / 0.2);
-  --spook-glass-light: rgb(from color-mix(in srgb, var(--spook-accent) 25%, white) r g b / 0.14);
-  --spook-glass-card: color-mix(in srgb, var(--spook-glass-light) 95%, white);
-  --spook-glass-card-hover: color-mix(in srgb, var(--spook-glass-card) 75%, var(--spook-accent));
-  --spook-glass-border: 1px solid rgb(from color-mix(in srgb, var(--spook-accent) 20%, white) r g b / 0.32);
-  --spook-glass-border-radius: 12px;
-  --spook-glass-box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.65),
-      inset 1px 0 0 rgba(255, 255, 255, 0.22),
-      inset -1px 0 0 rgb(from color-mix(in srgb, var(--spook-accent) 12%, black 88%) r g b / 0.20),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.10),
-      0 1px 3px rgba(0, 0, 0, 0.24),
-      0 0 12px rgba(from var(--spook-accent) r g b / 0.30),
-      0 0 24px rgba(from var(--spook-accent) r g b / 0.12);
+  --spook-background-select: rgba(from var(--spook-accent) r g b / 0.2);
 
   /* Glow */
-  --spook-glow-neon-weak:
-      0 0 4px rgba(from var(--spook-accent) r g b / 0.65),
-      0 0 12px rgba(from var(--spook-accent) r g b / 0.40),
-      0 0 24px rgba(from var(--spook-accent) r g b / 0.20);
-  --spook-glow-neon-strong:
-      0 0 3px rgba(from var(--spook-accent) r g b / 1),
-      0 0 9px rgba(from var(--spook-accent) r g b / 0.95),
-      0 0 22px rgba(from var(--spook-accent) r g b / 0.75),
-      0 0 45px rgba(from var(--spook-accent) r g b / 0.48),
-      0 0 70px rgba(from var(--spook-accent) r g b / 0.23);
   --spook-glow-accent:
       0 0 3px rgba(from var(--spook-accent) r g b / 1),
       0 0 6px 1px rgba(from var(--spook-accent) r g b / 1),
       0 0 8px 1px rgba(from var(--spook-accent) r g b / 1),
       0 0 12px 1px rgba(from var(--spook-accent) r g b / 0.55),
       0 0 20px rgba(from var(--spook-accent) r g b / 0.3);
-  --spook-glow-filter-weak:
-      drop-shadow(0 0 4px rgba(from var(--spook-accent) r g b / 0.5));
-  --spook-glow-filter-strong:
-      drop-shadow(0 0 3px rgb(from var(--spook-accent) r g b / 0.8))
-      drop-shadow(0 0 8px rgb(from var(--spook-accent) r g b / 0.5));
-  --spook-glow-filter-accent:
-      drop-shadow(0 0 1px rgb(from var(--spook-accent) r g b / 1))
-      drop-shadow(0 0 2px rgb(from var(--spook-accent) r g b / 0.9))
-      drop-shadow(0 0 4px rgb(from var(--spook-accent) r g b / 0.8))
-      drop-shadow(0 0 8px rgb(from var(--spook-accent) r g b / 0.7));
 }
 
 
-/* Emit after the defaults so the solid option can disable the wallpaper tint. */
+/* Apply local overrides after the defaults. */
 /* ============================================================
    USER CONFIGURATION
    Edit these values in your downloaded Ectoplasm.theme.css.
    Replacing that file may overwrite your customizations.
    ============================================================ */
 :root {
-  /* Accent color */
-  --spook-accent: #3C86ff;
-  --spook-neon: #C5DAFF;
+  /* Uncomment and edit any color to override the theme default. */
+  /* --spook-accent: #3C86FF; */
+  /* --spook-neon: #D6E5FF; */
 
-  /* Background Colors */
-  --spook-bg-primary: #15171c;
-  --spook-bg-gradient-upper: var(--spook-bg-primary);
-  --spook-bg-gradient-lower: var(--spook-bg-primary);
+  /* Wallpaper tint colors */
+  /* --spook-bg-gradient-upper: #0F0F14; */
+  /* --spook-bg-gradient-lower: #0F0F14; */
   --spook-bg-darken-factor: 0;
 
-  /* Text and Icon Colors */
-  --spook-primary: #BBD0F2;
-  --spook-secondary: #6A7C99;
-  --spook-muted: #4F6180; /* Unused */
+  /* Text and icon colors */
+  /* --spook-primary: #CCDCF5; */
+  /* --spook-secondary: #6A7C99; */
+  /* --spook-muted: #4F6180; */
 
   /* Background: enable ONE option below. Background Manager, or Custom Disabling all enables Vibrancy on Mac OS */
   /* --spook-background-image: var(--bgm-url);  */
@@ -152,9 +166,6 @@
 /* Wallpaper */
 
 
-/* Version with Mac OS Vibrance transparency - Need some work, collapsible UI panels are not blurry with it */
-
-
 
 /* Glass */
 
@@ -163,10 +174,6 @@
 /* Glow */
 
 
-
-
-
-/* Channel unread indicators: uses neon background-color and a non-important shadow. */
 
 
 
@@ -182,7 +189,9 @@ body,
 /* Global dark background */
 #app-mount .bg_Fd0FEH {
   background-image: none !important;
-  background-color: var(--spook-glass-dark) !important;
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
@@ -210,7 +219,7 @@ body,
 #app-mount .clickable_fErCLM:hover,
 #app-mount .backForwardButtons_nS9Yqn .button_nS9Yqn:not(.disabled_nS9Yqn):hover { /* Window back and forward navigation buttons */
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -225,32 +234,28 @@ body,
 /* Server list unread and selected indicators */
 #app-mount .wrapper__o8_Xq .item__o8_Xq.visible__o8_Xq {
   background-color: var(--spook-accent) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong);
 }
 
 
 /* Server Notification */
 #app-mount .lowerBadge_hqZPsU [class*=numberBadge] {
   background-color: var(--spook-neon) !important;
-  box-shadow: var(--spook-glow-accent);
-  filter: var(--spook-glow-filter-strong);
+  box-shadow: var(--glow-box-strong);
+  filter: var(--glow-drop-default);
   text-shadow: 0 1px 3px rgb(0, 0, 0), 0 0 5px rgba(0, 0, 0, 0.9) !important;
 }
 
 
 /* Server folder settings */
 #app-mount [role=dialog] .container_dvN-MP:has(.colorPickerContainer_73d4fG) {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
-}
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
 
-
-#app-mount [role=dialog] .container_dvN-MP:has(.colorPickerContainer_73d4fG) .wrapper_UcGqzv {
-  background-color: var(--spook-glass-dark) !important;
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -268,26 +273,30 @@ body,
 
 /* Channel List Background */
 #app-mount .container_H5ozaj {
-  background: var(--spook-glass-dark) !important;
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
   margin-bottom: 20px !important;
 }
 
 
 /* CollapsibleUI floating channel list */
 :where(:root:has(bd-styles > #CollapsibleUI-channelList_float)) #app-mount .sidebarList_pog62O > .container_H5ozaj {
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
 /* User status and settings panel */
 #app-mount .panels_pog62O {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -315,7 +324,7 @@ body,
 #app-mount .guildDropdown_XH4OpX:hover .headerChildren_XH4OpX svg,
 #app-mount .inviteButton_XH4OpX:hover {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -343,7 +352,7 @@ body,
 /* Unread channel Glow */
 #app-mount .container_H5ozaj .modeUnreadImportant_TNyK-N .name_TNyK-N,
 #app-mount .container_H5ozaj .modeUnreadImportant_TNyK-N .icon_TNyK-N {
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-default);
 }
 
 
@@ -356,8 +365,9 @@ body,
 #app-mount .container_H5ozaj .wrapper_TNyK-N:hover .icon_TNyK-N,
 #app-mount .container_H5ozaj .wrapper_TNyK-N:hover .link_TNyK-N {
   background: var(--spook-background-select) !important;
-  text-shadow: var(--spook-glow-neon-strong);
-  filter: var(--spook-glow-filter-weak);
+  color: var(--spook-neon) !important;
+  text-shadow: var(--glow-text-strong);
+  filter: drop-shadow(0 0 4px rgba(from var(--spook-accent) r g b/0.5));
 }
 
 
@@ -381,8 +391,8 @@ body,
 #app-mount .container_H5ozaj .containerDefault_yOdhm_:hover .name_yOdhm_,
 #app-mount .container_H5ozaj .containerDefault_yOdhm_:hover .icon_yOdhm_ {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong);
-  filter: var(--spook-glow-filter-weak);
+  text-shadow: var(--glow-text-strong);
+  filter: var(--glow-drop-default);
 }
 
 
@@ -390,18 +400,21 @@ body,
 #app-mount .channelInfo_Wx6SnQ .numberBadge_lMvXrQ,
 #app-mount .unread_TNyK-N.unreadImportant_TNyK-N {
   background-color: var(--spook-neon) !important;
-  box-shadow: var(--spook-glow-accent);
-  filter: var(--spook-glow-filter-strong);
+  box-shadow: var(--glow-box-strong);
+  filter: var(--glow-drop-default);
   text-shadow: 0 1px 3px rgb(0, 0, 0), 0 0 5px rgba(0, 0, 0, 0.9) !important;
 }
 
 
 /* New unreads pill glass */
 #app-mount .bar_t1P8Sn {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -414,12 +427,13 @@ body,
 
 /* Add to DM: scope the shared modal surface by its friend-list content. */
 #app-mount [role=dialog] .container_dvN-MP:has(.scrollerInner_Xe75gx) {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -438,8 +452,9 @@ body,
 
 /* CollapsibleUI floating direct-message list */
 :where(:root:has(bd-styles > #CollapsibleUI-channelList_float)) #app-mount .sidebarList_pog62O > .privateChannels_u88IQl {
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
@@ -452,7 +467,9 @@ body,
 /* DM scrolling background */
 #app-mount .privateChannels_u88IQl .scrollerBase_tqapBM,
 #app-mount .privateChannels_u88IQl .searchBar_u88IQl {
-  background: var(--spook-glass-dark) !important;
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
@@ -480,8 +497,8 @@ body,
 /* DM Section Hover */
 #app-mount .privateChannelsHeaderContainer_Bce46W .headerText_Bce46W:hover {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong);
-  filter: var(--spook-glow-filter-weak);
+  text-shadow: var(--glow-text-strong);
+  filter: var(--glow-drop-default);
 }
 
 
@@ -489,8 +506,9 @@ body,
 #app-mount .privateChannels_u88IQl .interactiveSelected_zln_tS,
 #app-mount .privateChannels_u88IQl .interactive_zln_tS:hover {
   background: var(--spook-background-select) !important;
-  text-shadow: var(--spook-glow-neon-strong);
-  filter: var(--spook-glow-filter-weak);
+  color: var(--spook-neon) !important;
+  text-shadow: var(--glow-text-strong);
+  filter: drop-shadow(0 0 4px rgba(from var(--spook-accent) r g b/0.5));
 }
 
 
@@ -504,8 +522,8 @@ body,
 /* Unread DM indicator */
 #app-mount .privateChannels_u88IQl .unreadPill_zln_tS {
   background-color: var(--spook-neon) !important;
-  box-shadow: var(--spook-glow-accent);
-  filter: var(--spook-glow-filter-strong);
+  box-shadow: var(--glow-box-strong);
+  filter: var(--glow-drop-strong);
 }
 
 
@@ -519,18 +537,21 @@ body,
 
 /* CollapsibleUI floating Friends activity panel */
 :where(:root:has(bd-styles > #CollapsibleUI-activityPanel_float)) #app-mount main.container_zrUwGA .nowPlayingColumn_zrUwGA {
-  background: var(--spook-glass-dark) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
 /* Friends search field */
 #app-mount .searchBar_wVFOQW .container_0PLWhS {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -543,12 +564,12 @@ body,
   pointer-events: none;
 
   background-color: var(--spook-background-fill);
-  background-image: var(--spook-background-color, none), var(--spook-background-image, none);
+  background-image: linear-gradient(rgba(from var(--spook-bg-gradient-upper) r g b/var(--spook-bg-darken-factor)), rgba(from var(--spook-bg-gradient-lower) r g b/var(--spook-bg-darken-factor))), var(--spook-background-image, none);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 
-  filter: var(--spook-glass-filter);
+  filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -590,8 +611,8 @@ body,
 /* Friend row hover */
 #app-mount .peopleListItem_y75PxA:hover {
   background: var(--spook-background-select) !important;
-  text-shadow: var(--spook-glow-neon-strong);
-  filter: var(--spook-glow-filter-weak);
+  color: var(--spook-neon) !important;
+  text-shadow: var(--glow-text-strong);
 }
 
 
@@ -599,7 +620,7 @@ body,
 #app-mount .peopleListItem_y75PxA .actionButton_5GqXgh:hover .icon_5GqXgh,
 #app-mount .peopleListItem_y75PxA .actionButton_5GqXgh.highlight_5GqXgh .icon_5GqXgh {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -624,8 +645,8 @@ body,
 #app-mount .friendsButtonContainer_u88IQl .numberBadge_lMvXrQ,
 #app-mount [data-tab-id=PENDING] .numberBadge_lMvXrQ {
   background-color: var(--spook-neon) !important;
-  box-shadow: var(--spook-glow-accent);
-  filter: var(--spook-glow-filter-strong);
+  box-shadow: var(--glow-box-strong);
+  filter: var(--glow-drop-default);
   text-shadow: 0 1px 3px rgb(0, 0, 0), 0 0 5px rgba(0, 0, 0, 0.9) !important;
 }
 
@@ -649,22 +670,25 @@ body,
 /* Friends header tab hover */
 #app-mount .tabBar_zrUwGA .item_zrUwGA:hover .itemText_6zZYhF {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong);
+  text-shadow: var(--glow-text-strong);
 }
 
 
 /* Member list background */
 #app-mount .members_86es0b,
 #app-mount .membersWrap_86es0b.container_UPjGEs {
-  background: var(--spook-glass-dark) !important;
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
 /* CollapsibleUI floating member list */
 :where(:root:has(bd-styles > #CollapsibleUI-membersList_float)) #app-mount .membersWrap_86es0b:not(.container_UPjGEs) > .members_86es0b,
 :where(:root:has(bd-styles > #CollapsibleUI-membersList_float)) #app-mount .membersWrap_86es0b.container_UPjGEs {
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
@@ -679,8 +703,6 @@ body,
 /* Stronger member row hover */
 #app-mount .member_Iy0c7A:hover {
   background: var(--spook-background-select) !important;
-  text-shadow: var(--spook-glow-neon-weak);
-  filter: var(--spook-glow-filter-weak);
 }
 
 
@@ -699,12 +721,13 @@ body,
 
 /* Header */
 #app-mount .container_ybUK7Z {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -737,7 +760,7 @@ body,
 #app-mount .iconWrapper_ybUK7Z.clickable_ybUK7Z:hover .icon_ybUK7Z,
 #app-mount .iconWrapper_ybUK7Z.iconDisabled_ybUK7Z:hover .icon_ybUK7Z {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -757,12 +780,12 @@ body,
   pointer-events: none;
 
   background-color: var(--spook-background-fill);
-  background-image: var(--spook-background-color, none), var(--spook-background-image, none);
+  background-image: linear-gradient(rgba(from var(--spook-bg-gradient-upper) r g b/var(--spook-bg-darken-factor)), rgba(from var(--spook-bg-gradient-lower) r g b/var(--spook-bg-darken-factor))), var(--spook-background-image, none);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 
-  filter: var(--spook-glass-filter);
+  filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -806,8 +829,7 @@ body,
 #app-mount .roleMention_ku1OHH.wrapper_NDaLCQ,
 #app-mount .channelMention.wrapper_NDaLCQ {
   color: var(--spook-neon) !important;
-  background: var(--spook-background-select) !important;
-  text-shadow: var(--spook-glow-neon-strong);
+  text-shadow: var(--glow-text-strong);
 }
 
 
@@ -820,12 +842,13 @@ body,
 
 /* Original Poster badge glass background */
 #app-mount .message_SY_P2T .botTagOP_feVUtO {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 /* Original Poster badge text */
@@ -859,14 +882,14 @@ body,
 /* Chat links */
 #app-mount .message_SY_P2T .anchor_R6ReNl {
   color: var(--spook-accent) !important;
-  text-shadow: var(--spook-glow-neon-weak);
+  text-shadow: var(--glow-text-default);
 }
 
 
 /* Chat links hover */
 #app-mount .message_SY_P2T .anchor_R6ReNl:hover {
-  color: var(--spook-accent) !important;
-  text-shadow: var(--spook-glow-neon-strong);
+  color: var(--spook-neon) !important;
+  text-shadow: var(--glow-text-strong);
 }
 
 
@@ -880,7 +903,7 @@ body,
 /* Reply attachment text hover */
 #app-mount .repliedTextPreview_2i8Bfm:hover .repliedTextPlaceholder_2i8Bfm {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong) !important;
+  text-shadow: var(--glow-text-strong);
 }
 
 /* Reply attachment icon */
@@ -894,8 +917,7 @@ body,
 #app-mount .repliedMessageClickableSpine_2i8Bfm,
 #app-mount .repliedMessageClickableSpine_2i8Bfm:hover {
   border-color: var(--spook-neon) !important;
-  background: transparent !important;
-  filter: var(--spook-glow-filter-accent);
+  filter: drop-shadow(0 0 1px rgb(from var(--spook-accent) r g b/1)) drop-shadow(0 0 2px rgb(from var(--spook-accent) r g b/0.9)) drop-shadow(0 0 4px rgb(from var(--spook-accent) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-accent) r g b/0.7));
 }
 
 
@@ -909,7 +931,7 @@ body,
 /* System message links */
 #app-mount .message_SY_P2T.systemMessage_SY_P2T .content_bLMKT5 .anchor_R6ReNl {
   color: var(--spook-accent) !important;
-  text-shadow: var(--spook-glow-neon-weak);
+  text-shadow: var(--glow-text-default);
 }
 
 /* System message timestamp */
@@ -922,8 +944,10 @@ body,
 
 /* Own reaction: accent border and glow */
 #app-mount .reaction_MmKct8.reactionMe_MmKct8 {
-  border-color: var(--spook-accent) !important;
-  box-shadow: var(--spook-glow-neon-weak) !important;
+  color: var(--spook-neon) !important;
+  text-shadow: var(--glow-text-strong);
+  border-color: var(--spook-accent);
+  box-shadow: var(--glow-box-default);
 }
 
 
@@ -941,7 +965,7 @@ body,
 /* Chat reaction count hover */
 #app-mount .reaction_MmKct8:hover .reactionCount_MmKct8 {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong) !important;
+  text-shadow: var(--glow-text-strong);
 }
 
 
@@ -953,7 +977,7 @@ body,
 /* Chat add reaction icon hover */
 #app-mount .reactionBtn_MmKct8:hover .icon_MmKct8 {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -965,7 +989,7 @@ body,
 /* Chat message hover toolbar buttons hover */
 #app-mount .hoverBarButton_DpHsW6.button_Z0MHyc:hover svg {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -973,10 +997,13 @@ body,
 
 /* Thread preview card */
 #app-mount .container_g2fiji {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -989,7 +1016,7 @@ body,
 /* Thread preview card message count link */
 #app-mount .container_g2fiji .cta_g2fiji {
   color: var(--spook-accent) !important;
-  text-shadow: var(--spook-glow-neon-weak);
+  text-shadow: var(--glow-text-default);
 }
 
 
@@ -1007,11 +1034,8 @@ body,
 
 /* Thread connector: retain Discord's rounded L-shape */
 #app-mount .message_SY_P2T.hasThread_2i8Bfm::after {
-  background: transparent !important;
-  filter: var(--spook-glow-filter-accent);
-  border-left-color: var(--spook-neon) !important;
-  border-bottom-color: var(--spook-neon) !important;
-  box-shadow: none !important;
+  border-color: var(--spook-neon) !important;
+  filter: drop-shadow(0 0 1px rgb(from var(--spook-accent) r g b/1)) drop-shadow(0 0 2px rgb(from var(--spook-accent) r g b/0.9)) drop-shadow(0 0 4px rgb(from var(--spook-accent) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-accent) r g b/0.7));
 }
 
 
@@ -1020,29 +1044,30 @@ body,
 /* Unread divider */
 #app-mount .divider_4TfzT5.hasContent_4TfzT5,
 #app-mount .divider_4TfzT5.isUnread_4TfzT5 {
-  border-color: var(--spook-neon) !important;
-  box-shadow: var(--spook-glow-accent) !important;
+  border-color: var(--spook-neon);
+  box-shadow: var(--spook-glow-accent);
 }
 
 
 /* Unread divider date text */
 #app-mount .divider_4TfzT5.hasContent_4TfzT5 .content_4TfzT5,
 #app-mount .divider_4TfzT5.isUnread_4TfzT5 .content_4TfzT5 {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-weak);
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  filter: var(--glow-drop-default);
 }
 
 
-/* Unread Divider Right New Tag */
+/* Unread Divider: Right "New" Label */
 #app-mount .unreadPill_4TfzT5 {
   background-color: var(--spook-neon) !important;
-  box-shadow: var(--spook-glow-accent);
+  box-shadow: var(--glow-box-strong);
   color: var(--spook-accent) !important;
   text-shadow: 0 0px 5px rgba(0, 0, 0, 0), 0 -1px 2px rgba(255, 255, 255, 0.7);
 }
@@ -1064,19 +1089,20 @@ body,
 
 /* Jump to present bar */
 #app-mount .jumpToPresentBar_j9Vvzj {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Jump to present button */
 #app-mount .jumpToPresentBar_j9Vvzj .button_F7qvhY {
   background: var(--spook-accent) !important;
-  box-shadow: var(--spook-glow-accent) !important;
+  box-shadow: var(--glow-box-strong) !important;
 }
 
 
@@ -1084,19 +1110,22 @@ body,
 
 /* BetterDiscord addon embed */
 #app-mount .bd-addon-store-card-embed {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Embed: accent bar */
 #app-mount .embedFull_XyW1ZT {
   position: relative;
-  background: var(--spook-glass-dark) !important;
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
   border-left-color: var(--spook-neon) !important;
   filter: none !important;
   box-shadow: none !important;
@@ -1118,17 +1147,20 @@ body,
 
 /* Poll Embed */
 #app-mount .pollContainer_YUQhib {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Winning poll answer frame */
 #app-mount .pollContainer_YUQhib .answer_D4-WfD.victorStyles_JVBjO_ .answerInner_D4-WfD {
   border: 1px solid var(--spook-accent) !important;
-  box-shadow: var(--spook-glow-neon-weak) !important;
+  box-shadow: var(--glow-box-default) !important;
 }
 
 
@@ -1150,10 +1182,16 @@ body,
 
 /* Code block background */
 #app-mount .markup_ku1OHH code {
-  background: var(--spook-glass-dark) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
@@ -1185,10 +1223,13 @@ body,
 /* Glass styling */
 #app-mount .channelTextArea_2x8-Qn,
 #app-mount .wrapper_ST_Y69 {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1222,8 +1263,7 @@ body,
 /* Message composer mentions */
 #app-mount .channelTextArea_2x8-Qn .wrapper_NDaLCQ {
   color: var(--spook-neon) !important;
-  background: var(--spook-background-select) !important;
-  text-shadow: var(--spook-glow-neon-strong);
+  text-shadow: var(--glow-text-strong);
 }
 
 
@@ -1243,7 +1283,7 @@ body,
 #app-mount .channelTextArea_2x8-Qn .emojiButton_2x8-Qn:hover,
 #app-mount .channelTextArea_2x8-Qn .button_s8hOwn:hover {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -1280,7 +1320,7 @@ body,
 /* Reply bar close button hover */
 #app-mount .replyBar_rE8-46 .closeButton_Jldl6o:hover {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -1288,10 +1328,13 @@ body,
 
 /* Attachment preview glass styling */
 #app-mount .upload_JyxBSo {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1304,108 +1347,134 @@ body,
 /* Attachment preview action buttons hover */
 #app-mount .upload_JyxBSo .actionBar_JyxBSo .button_Z0MHyc:not(.dangerous_Z0MHyc):hover {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
 /* Attachment action bar background */
 #app-mount .upload_JyxBSo .actionBar_JyxBSo,
 #app-mount .upload_JyxBSo .wrapper_Z0MHyc {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Slash-command picker */
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) {
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .rail_3dKq9h {
-  background-color: var(--spook-glass-dark) !important;
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .rail_3dKq9h,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) .rail_3dKq9h {
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .rail_3dKq9h .selected_4cZzdX {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .rail_3dKq9h .selected_4cZzdX,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) .rail_3dKq9h .selected_4cZzdX {
   background-color: var(--spook-background-select) !important;
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) {
 
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .headerLabel_kSdzCr {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .headerLabel_kSdzCr,
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .contentTitle_CAMiwx,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) .headerLabel_kSdzCr,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) .contentTitle_CAMiwx {
   color: var(--spook-neon) !important;
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) {
 
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .title_o7iJXS {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .title_o7iJXS,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) .title_o7iJXS {
   color: var(--spook-primary) !important;
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) {
 
 }
 #app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .description_o7iJXS,
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .source_o7iJXS {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h .source_o7iJXS,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) .description_o7iJXS,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) .source_o7iJXS {
   color: var(--spook-secondary) !important;
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) {
 
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h [role=option]:is(:hover, [aria-selected=true]):not([aria-disabled=true]) > .base_CAMiwx {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h [role=option]:is(:hover, [aria-selected=true]):not([aria-disabled=true]) > .base_CAMiwx,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) [role=option]:is(:hover, [aria-selected=true]):not([aria-disabled=true]) > .base_CAMiwx {
   background-color: var(--spook-background-select) !important;
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h [role=option]:is(:hover, [aria-selected=true]):not([aria-disabled=true]) {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h [role=option]:is(:hover, [aria-selected=true]):not([aria-disabled=true]),
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) [role=option]:is(:hover, [aria-selected=true]):not([aria-disabled=true]) {
 
 }
-#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h [role=option]:is(:hover, [aria-selected=true]):not([aria-disabled=true]) .title_o7iJXS {
+#app-mount .autocomplete_CAMiwx.outerWrapper_3dKq9h [role=option]:is(:hover, [aria-selected=true]):not([aria-disabled=true]) .title_o7iJXS,
+#app-mount .autocomplete_CAMiwx.autocompleteAttached_rg6La1:has(.title_o7iJXS) [role=option]:is(:hover, [aria-selected=true]):not([aria-disabled=true]) .title_o7iJXS {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-weak);
+  text-shadow: var(--glow-text-strong);
 }
 
 
 /* Schedule Message, Set Custom Reminder and Create a Poll dialogs */
 #app-mount :is([role=dialog], [role=alertdialog]) .container_dvN-MP:has(:is(.wrapper_nLpEde, .content_mCABKp, .doubleInput_GpenTv)) {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
+/* Schedule Message, custom modal input fields */
 #app-mount :is([role=dialog], [role=alertdialog]) :is(.wrapper_nLpEde, .content_mCABKp, .doubleInput_GpenTv) .wrapper_UcGqzv {
-  background-color: var(--spook-glass-dark) !important;
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
 /* Time and poll duration dropdowns */
 #app-mount :is([role=dialog], [role=alertdialog]) :is(.wrapper_nLpEde, .content_mCABKp, .doubleInput_GpenTv) .selectDropdown_vWC4bk {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Scheduling, reminders and advanced search share the portaled calendar. */
 #app-mount:has(:is([role=dialog], [role=alertdialog]) :is(.wrapper_nLpEde, .doubleInput_GpenTv, .container_R726Px)) .calendarContainer_tafmhI {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1428,12 +1497,12 @@ body,
   pointer-events: none;
 
   background-color: var(--spook-background-fill);
-  background-image: var(--spook-background-color, none), var(--spook-background-image, none);
+  background-image: linear-gradient(rgba(from var(--spook-bg-gradient-upper) r g b/var(--spook-bg-darken-factor)), rgba(from var(--spook-bg-gradient-lower) r g b/var(--spook-bg-darken-factor))), var(--spook-background-image, none);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 
-  filter: var(--spook-glass-filter);
+  filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1449,12 +1518,13 @@ body,
 
 /* Forum all-tags panel */
 #app-mount .container_r0937z {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1480,12 +1550,13 @@ body,
 #app-mount .tagsContainer_BkGrJJ .sortDropdown_BkGrJJ,
 #app-mount .tagsContainer_BkGrJJ .tagsButton_BkGrJJ,
 #app-mount .tagsContainer_BkGrJJ .pill_snX-u4 {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1501,14 +1572,14 @@ body,
 #app-mount .tagsContainer_BkGrJJ .tagsButton_BkGrJJ:hover *,
 #app-mount .tagsContainer_BkGrJJ .pill_snX-u4:hover {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong);
+  text-shadow: var(--glow-text-strong);
 }
 
 
 /* New post count */
 #app-mount .newPostCount_NegOwU {
-  color: var(--spook-accent) !important;
-  text-shadow: var(--spook-glow-neon-strong);
+  color: var(--spook-neon) !important;
+  text-shadow: var(--glow-text-strong);
 }
 
 
@@ -1519,7 +1590,7 @@ body,
 
 /* Forum New Post button hover */
 #app-mount .container_BkGrJJ button.primary_F7qvhY:hover {
-  box-shadow: var(--spook-glow-neon-strong) !important;
+  box-shadow: var(--glow-box-strong) !important;
 }
 
 
@@ -1542,7 +1613,8 @@ body,
 /* New post tag hover and keyboard focus */
 #app-mount .form_owUmX8 .pill_snX-u4[aria-pressed=false]:is(:hover, :focus-visible) {
   background: var(--spook-background-select) !important;
-  text-shadow: var(--spook-glow-neon-weak);
+  color: var(--spook-neon) !important;
+  text-shadow: var(--glow-text-strong);
 }
 
 
@@ -1550,19 +1622,19 @@ body,
 
 /* Forum Post Cards */
 #app-mount .mainCard_BkGrJJ {
-  background: var(--spook-glass-card) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Forum Post Cards Hover */
 #app-mount .mainCard_BkGrJJ:hover {
-  background: var(--spook-glass-card-hover) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 1px 0 0 rgba(255, 255, 255, 0.22), inset -1px 0 0 rgba(5, 15, 30, 0.2), 0 0 14px rgba(from var(--spook-accent) r g b/0.45), 0 0 30px rgba(from var(--spook-accent) r g b/0.2) !important;
+  background: var(--spook-background-select) !important;
 }
 
 
@@ -1598,12 +1670,13 @@ body,
 /* Forum post header (top and scrolled): Background */
 #app-mount .container_HeWz1C,
 #app-mount .container_HeWz1C.header_HeWz1C {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1622,7 +1695,7 @@ body,
 #app-mount .container_HeWz1C .reactionBtn_UNkajC.addReactButton_HeWz1C:hover,
 #app-mount .reaction_UNkajC:hover .reactionCount_UNkajC {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong) !important;
+  text-shadow: var(--glow-text-strong);
 }
 
 /* Forum post Header: Hover Icons */
@@ -1631,7 +1704,7 @@ body,
 #app-mount .buttons_HeWz1C .button_F7qvhY.secondary_F7qvhY:hover [class*=lineClamp],
 #app-mount .container_HeWz1C .reactionBtn_UNkajC.addReactButton_HeWz1C:hover .icon_UNkajC {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -1644,12 +1717,12 @@ body,
   pointer-events: none;
 
   background-color: var(--spook-background-fill);
-  background-image: var(--spook-background-color, none), var(--spook-background-image, none);
+  background-image: linear-gradient(rgba(from var(--spook-bg-gradient-upper) r g b/var(--spook-bg-darken-factor)), rgba(from var(--spook-bg-gradient-lower) r g b/var(--spook-bg-darken-factor))), var(--spook-background-image, none);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 
-  filter: var(--spook-glass-filter);
+  filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1663,17 +1736,17 @@ body,
 
 /* Forum edit sidebar glass */
 #app-mount .standardSidebarView_jnk11m:has(.category_EMttMj) .sidebarRegionScroller_jnk11m {
-  background: var(--spook-glass-dark) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
 /* Forum edit content tint without a backdrop boundary */
 #app-mount .standardSidebarView_jnk11m:has(.category_EMttMj) .contentRegionScroller_jnk11m {
-  background: var(--spook-glass-dark) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
@@ -1713,7 +1786,7 @@ body,
 #app-mount .standardSidebarView_jnk11m:has(.category_EMttMj) .item_6zZYhF.themed_6zZYhF:hover {
   background: var(--spook-background-select) !important;
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong);
+  text-shadow: var(--glow-text-strong);
 }
 
 
@@ -1722,12 +1795,13 @@ body,
 #app-mount .standardSidebarView_jnk11m:has(.category_EMttMj) .wrapper_UcGqzv.container_0PLWhS,
 #app-mount .standardSidebarView_jnk11m:has(.category_EMttMj) .wrapper_UcGqzv.selectField_vWC4bk,
 #app-mount .standardSidebarView_jnk11m:has(.category_EMttMj) .selectDropdown_vWC4bk {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1751,7 +1825,7 @@ body,
 #app-mount .standardSidebarView_jnk11m:has(.category_EMttMj) .chevronButton_vWC4bk:hover .chevronIcon_vWC4bk,
 #app-mount .standardSidebarView_jnk11m:has(.category_EMttMj) .closeButton_e76OBR:hover {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -1764,12 +1838,12 @@ body,
   pointer-events: none;
 
   background-color: var(--spook-background-fill);
-  background-image: var(--spook-background-color, none), var(--spook-background-image, none);
+  background-image: linear-gradient(rgba(from var(--spook-bg-gradient-upper) r g b/var(--spook-bg-darken-factor)), rgba(from var(--spook-bg-gradient-lower) r g b/var(--spook-bg-darken-factor))), var(--spook-background-image, none);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 
-  filter: var(--spook-glass-filter);
+  filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1790,31 +1864,29 @@ body,
 /* speaking character */
 #app-mount .usernameSpeaking_YUoOxm {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong);
-  filter: var(--spook-glow-filter-weak);
+  text-shadow: var(--glow-text-strong);
+  filter: var(--glow-drop-default);
 }
 
 
 /* Voice-channel text chat panel */
 #app-mount .container_FrbQJp.floating_FrbQJp,
 #app-mount .container_FrbQJp:has(> .chat_fjXxyy) {
-  background: var(--spook-glass-dark) !important;
-}
-
-
-/* Collapsible voice-channel text chat */
-#app-mount .container_FrbQJp.floating_FrbQJp {
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
 /* Voice-channel text chat notice */
 #app-mount .chat_fjXxyy .chatHeaderBar_rsucr8 {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1829,9 +1901,9 @@ body,
 
 /* Search results use the same dark glass as the channel and member lists. */
 #app-mount .searchResultsWrap_QHVbp3 {
-  background: var(--spook-glass-dark) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
@@ -1855,28 +1927,25 @@ body,
 
 /* Search suggestions dropdown: outer popout and scrollable inner layer */
 #app-mount .container_cbVzxY {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Quick Switcher */
 #app-mount [role=dialog] .container_dvN-MP:has(.quickswitcher_a1DYes) {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
-}
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
 
-
-#app-mount .quickswitcher_a1DYes .input_a1DYes {
-  background-color: var(--spook-glass-dark) !important;
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1887,27 +1956,24 @@ body,
 
 /* Advanced search filters dialog */
 #app-mount [role=dialog] .container_dvN-MP:has(.container_R726Px) {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
-}
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
 
-
-#app-mount [role=dialog] .container_R726Px .wrapper_UcGqzv {
-  background-color: var(--spook-glass-dark) !important;
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 #app-mount [role=dialog] .container_R726Px .selectDropdown_vWC4bk {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -1934,7 +2000,7 @@ body,
 
 #app-mount .clearSearchHistory_lm2_KW:hover .clearSearchHistoryIcon_lm2_KW {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong);
+  filter: var(--glow-drop-strong) !important;
 }
 
 
@@ -1957,8 +2023,8 @@ body,
 #app-mount .itemContainer_lm2_KW:is(:hover, [aria-selected=true]) [data-text-variant],
 #app-mount .itemContainer_lm2_KW:is(:hover, [aria-selected=true]) .nonText_lm2_KW {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong);
-  filter: var(--spook-glow-filter-strong);
+  text-shadow: var(--glow-text-strong);
+  filter: var(--glow-drop-strong);
 }
 
 
@@ -1966,19 +2032,22 @@ body,
 #app-mount .contentHeader_3Rvb29,
 #app-mount .bd-store-card,
 #app-mount .defaultKeybindGroup_-wlZx4 { /* Keyboard shortcuts  */
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Settings backgrounds */
 #app-mount .modal__F9ieB:has(.container_NdjzJd),
 #app-mount [data-layer=CHANNEL_SETTINGS] {
-  background: var(--spook-glass-dark) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
@@ -2024,9 +2093,8 @@ body,
 
 /* Current and highlighted user settings navigation */
 #app-mount .modal__F9ieB .sidebar_cR4ic2 .item_xyJHva:is([aria-current=page], :hover, :focus-visible) {
-  background: var(--spook-background-select) !important;
-  text-shadow: var(--spook-glow-neon-weak);
   color: var(--spook-neon) !important;
+  text-shadow: var(--glow-text-strong);
 }
 
 
@@ -2039,59 +2107,64 @@ body,
 /* Server Notification Settings and its mute-duration dropdown */
 #app-mount [role=dialog] .container_dvN-MP:has(.spacing_Onug95),
 #app-mount [role=dialog] .container_dvN-MP:has(.spacing_Onug95) .selectDropdown_vWC4bk {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Custom status dialog and its clear-after dropdown */
 #app-mount [role=dialog] .container_dvN-MP:has(.clearAfterSelectContainer_5sqtjZ),
 #app-mount .popout_uFkqU2:has(.clearAfterSelectOption_5sqtjZ) {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 
 /* Glass styling */
 #app-mount .popover_DpHsW6 {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Glass styling */
 #app-mount .browser_l-3BKx {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Inbox and pinned messages */
 #app-mount .container_uTMZTY,
 #app-mount .messagesPopoutWrap_6bgemo {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -2103,34 +2176,32 @@ body,
 
 /* Server Events dialog */
 #app-mount [role=dialog] .root__KoJTP:has(> .content_JG2DGL) {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 #app-mount .content_JG2DGL .card__wH91U {
-  background-color: var(--spook-glass-dark) !important;
-}
-
-
-/* Glass styling */
-#app-mount .popout_j5xNzb {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 
 /* Forum channel hover preview: retain its existing glass and add blur. */
-#app-mount .popout_j5xNzb.popover_81IzEA {
-  --spook-muted: var(--spook-secondary);
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+#app-mount .popout_j5xNzb {
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -2150,10 +2221,13 @@ body,
 
 /* Glass styling */
 #app-mount .header_c0tu5x {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -2168,12 +2242,13 @@ body,
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 
 }
 
@@ -2183,12 +2258,13 @@ body,
 #app-mount .bd-tooltip,
 #app-mount .tooltip_3_v8qp,
 #app-mount .reactionTooltip_5l5ajC {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 /* Tooltip pointer and triangle */
@@ -2232,7 +2308,7 @@ body,
 #app-mount .menu_M3qk4j .item_M3qk4j:not(:where(.colorDanger_M3qk4j)):is(:hover, .focused_M3qk4j):not(:where([aria-disabled=true])) .icon_M3qk4j,
 #app-mount .menu_M3qk4j .item_M3qk4j:not(:where(.colorDanger_M3qk4j)):is(:hover, .focused_M3qk4j):not(:where([aria-disabled=true])) .icon_M3qk4j path[fill=currentColor] {
   color: var(--spook-neon) !important;
-  filter: var(--spook-glow-filter-strong) !important;
+  filter: var(--glow-drop-strong) !important;
   fill: var(--spook-neon) !important;
 }
 
@@ -2246,8 +2322,8 @@ body,
 /* Highlighted context menu labels */
 #app-mount .menu_M3qk4j .item_M3qk4j:not(:where(.colorDanger_M3qk4j)):is(:hover, .focused_M3qk4j):not(:where([aria-disabled=true])) .label_M3qk4j {
   color: var(--spook-neon) !important;
-  text-shadow: var(--spook-glow-neon-strong);
-  filter: var(--spook-glow-filter-weak);
+  text-shadow: var(--glow-text-strong);
+  filter: var(--glow-drop-strong);
 }
 
 
@@ -2255,34 +2331,37 @@ body,
 /* Glass styling */
 #app-mount .inspector_1bDrGE,
 #app-mount .contentWrapper_58b0l2 {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Profile image source and avatar GIF dialogs */
 #app-mount [role=dialog] .container_dvN-MP:has(:is(.optionsList_U8Q-Sg, .gifPickerContainer_-KEDVj)) {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Emoji skin-tone options */
 #app-mount #emoji-picker-tab-panel .diversitySelectorOptions_eHzdRB {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -2299,16 +2378,9 @@ body,
 }
 
 
-/* Active picker tab */
-#app-mount .navButtonActive_58b0l2 {
-  background: var(--spook-glass-dark) !important;
-}
-
-
 /* Emoji grid selection */
 #app-mount #emoji-picker-tab-panel .emojiItemSelected_6OcK5D {
   background: var(--spook-background-select) !important;
-  text-shadow: var(--spook-glow-neon-weak);
 }
 
 
@@ -2321,12 +2393,13 @@ body,
 
 /* Picker search glass styling */
 #app-mount :is(#emoji-picker-tab-panel, #sticker-picker-tab-panel, #gif-picker-tab-panel) .container_UcGqzv {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
-  backdrop-filter: var(--spook-glass-filter);
-  -webkit-backdrop-filter: var(--spook-glass-filter);
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -2367,12 +2440,12 @@ body,
   pointer-events: none;
 
   background-color: var(--spook-background-fill);
-  background-image: var(--spook-background-color, none), var(--spook-background-image, none);
+  background-image: linear-gradient(rgba(from var(--spook-bg-gradient-upper) r g b/var(--spook-bg-darken-factor)), rgba(from var(--spook-bg-gradient-lower) r g b/var(--spook-bg-darken-factor))), var(--spook-background-image, none);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 
-  filter: var(--spook-glass-filter);
+  filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
@@ -2393,25 +2466,33 @@ body,
 
 /* Channels & Roles onboarding prompt */
 #app-mount .chat_xTP3zy .prompt_pHGfKY {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Browse Channels search field */
 #app-mount .chat_xTP3zy .pageBody_fTKmdS > .header_fTKmdS .container_0PLWhS {
-  background: var(--spook-glass-light) !important;
-  border: var(--spook-glass-border) !important;
-  border-radius: var(--spook-glass-border-radius);
-  box-shadow: var(--spook-glass-box-shadow) !important;
+  background: rgb(from var(--glass-milky-fill-color) r g b/var(--glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--glass-milky-border-color) r g b/var(--glass-milky-border-opacity)) !important;
+  border-radius: var(--radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
 
 
 /* Channel rows */
 #app-mount .chat_xTP3zy .channelRow_kU9idL {
-  background: var(--spook-glass-dark) !important;
+  background: rgb(from var(--glass-dark-fill-color) r g b/var(--glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
 }
 
 

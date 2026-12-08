@@ -12,6 +12,8 @@ npm run build                                # Generate public loader and styles
 npm run release:check                        # Validate generated files and run builder tests
 ```
 
+`npm run build` and `npm run watch` fetch Brand’s CSS custom properties from `main` at startup and bundle them into the compiled theme. Watch rebuilds reuse the download in `.generated/`. Restart the watcher to refresh the tokens. Checks and tests also fetch the tokens before running. [Brand CSS export](https://github.com/madebyspook/brand/blob/main/src/tokens.css)
+
 ## Set up local testing
 
 1. Run `npm ci` from the repository root.

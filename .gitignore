@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+.generated/
 
 # Sass caches and source maps
 .sass-cache/

@@ -6,20 +6,19 @@
        Replacing that file may overwrite your customizations.
        ============================================================ */
     :root {
-        // Accent color
-        --spook-accent: #3C86ff;
-        --spook-neon: #C5DAFF;
+        // Uncomment and edit any color to override the theme default.
+        // --spook-accent: #3C86FF;
+        // --spook-neon: #D6E5FF;
 
-        // Background Colors
-        --spook-bg-primary: #15171c;
-        --spook-bg-gradient-upper: var(--spook-bg-primary);
-        --spook-bg-gradient-lower: var(--spook-bg-primary);
+        // Wallpaper tint colors
+        // --spook-bg-gradient-upper: #0F0F14;
+        // --spook-bg-gradient-lower: #0F0F14;
         --spook-bg-darken-factor: 0;
 
-        // Text and Icon Colors
-        --spook-primary: #BBD0F2;
-        --spook-secondary: #6A7C99;
-        --spook-muted: #4F6180; // Unused
+        // Text and icon colors
+        // --spook-primary: #CCDCF5;
+        // --spook-secondary: #6A7C99;
+        // --spook-muted: #4F6180;
 
         // Background: enable ONE option below. Background Manager, or Custom Disabling all enables Vibrancy on Mac OS
         // --spook-background-image: var(--bgm-url); 

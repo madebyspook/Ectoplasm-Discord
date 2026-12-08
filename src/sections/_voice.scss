@@ -18,19 +18,14 @@
 
 /* speaking character */    
 #app-mount #{classes.$voice-user-name-speaking} {
-    @include mixins.glowing-text();
-    filter: var(--spook-glow-filter-weak);
+    @include mixins.glow-text();
+    filter: var(--glow-drop-default);
 }
 
 /* Voice-channel text chat panel */
 #app-mount #{classes.$thread-container}#{classes.$thread-container-floating},
 #app-mount #{classes.$thread-container}:has(> #{classes.$voice-text-chat}) {
-    background: var(--spook-glass-dark) !important;
-}
-
-/* Collapsible voice-channel text chat */
-#app-mount #{classes.$thread-container}#{classes.$thread-container-floating} {
-    @include mixins.backdrop-blur();
+    @include mixins.glass-panel-dark();
 }
 
 /* Voice-channel text chat notice */

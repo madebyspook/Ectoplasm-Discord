@@ -7,6 +7,8 @@ import * as sass from 'sass';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = join(root, 'src');
+/** The downloaded CSS defaults shared by the hosted and development themes. */
+const brandPath = join(root, '.generated/brand.css');
 const loaderPath = join(root, 'Ectoplasm.theme.css');
 const cssPath = join(root, 'dist/Ectoplasm.css');
 
@@ -84,7 +86,8 @@ function compileStylesheets() {
 
 function build({ check, dev, themesDir }) {
   const { metadata, stylesheetUrl } = readMetadata();
-  const [css, configuration] = compileStylesheets();
+  const [theme, configuration] = compileStylesheets();
+  const css = `${readFileSync(brandPath, 'utf8').trimEnd()}\n\n${theme}`;
   const productionHeader = header(metadata);
   const outputs = [
     [loaderPath, `${productionHeader}\n@import url("${stylesheetUrl}");\n\n${configuration}`],

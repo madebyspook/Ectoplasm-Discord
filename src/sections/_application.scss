@@ -11,7 +11,7 @@ body,
 /* Global dark background */
 #app-mount #{classes.$application-background} {
     background-image: none !important;
-    background-color: var(--spook-glass-dark) !important;
+    @include mixins.glass-panel-dark();
 }
 
 /* Hide BackgroundManager's global wallpaper layer. Its image remains available through --bgm-url. */
@@ -32,5 +32,5 @@ body,
 }
 #app-mount #{classes.$header-bar-icon-clickable}:hover, /* Header actions */
 #app-mount #{classes.$bar-back-forward-buttons} #{classes.$bar-navigation-button}:not(#{classes.$bar-navigation-button-disabled}):hover {  /* Window back and forward navigation buttons */
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }

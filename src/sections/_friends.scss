@@ -8,8 +8,7 @@
 
 /* CollapsibleUI floating Friends activity panel */
 :where(:root:has(bd-styles > #CollapsibleUI-activityPanel_float)) #app-mount main#{classes.$friends} #{classes.$friends-activity-panel} {
-    background: var(--spook-glass-dark) !important;
-    @include mixins.backdrop-blur();
+    @include mixins.glass-panel-dark();
 }
 
 /* Friends search field */
@@ -54,14 +53,14 @@
 
 /* Friend row hover */
 #app-mount #{classes.$friends-item}:hover {
-    @include mixins.selection-highlight();
-    filter: var(--spook-glow-filter-weak);
+    background: var(--spook-background-select) !important;
+    @include mixins.glow-text();
 }
 
 /* Friend action icon hover and highlight */
 #app-mount #{classes.$friends-item} #{classes.$friend-action-button}:hover #{classes.$friend-action-button-icon},
 #app-mount #{classes.$friends-item} #{classes.$friend-action-button}#{classes.$friend-action-button-highlight} #{classes.$friend-action-button-icon} {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }
 
 /* Username revealed on hover */
@@ -99,5 +98,5 @@
 
 /* Friends header tab hover */
 #app-mount #{classes.$friends-tab-bar} #{classes.$friends-tab-item}:hover #{classes.$friends-item-text} {
-    @include mixins.glowing-text();
+    @include mixins.glow-text();
 }

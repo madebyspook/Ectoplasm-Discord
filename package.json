@@ -1,6 +1,6 @@
 {
   "name": "ectoplasm",
-  "version": "1.4.11",
+  "version": "1.5.0",
   "private": true,
   "description": "A sleek, near-black Discord theme with icy blue accents and optional blurred backgrounds for a translucent, glass-like appearance.",
   "author": "Made By Spook",
@@ -14,9 +14,13 @@
   },
   "license": "UNLICENSED",
   "scripts": {
+    "prebuild": "node scripts/fetch-brand.mjs",
     "build": "node scripts/build.mjs",
+    "prewatch": "node scripts/fetch-brand.mjs",
     "watch": "node scripts/build.mjs --watch --dev",
+    "precheck": "node scripts/fetch-brand.mjs",
     "check": "node scripts/build.mjs --check",
+    "pretest": "node scripts/fetch-brand.mjs",
     "test": "node --test",
     "release:check": "npm run check && npm test"
   },

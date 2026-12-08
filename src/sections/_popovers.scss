@@ -7,20 +7,17 @@ $highlighted-menu-item: "#{$non-destructive-menu-item}:is(:hover, #{classes.$men
 /* Glass styling */
 #app-mount #{classes.$message-popover} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Glass styling */
 #app-mount #{classes.$thread-browser} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Inbox and pinned messages */
 #app-mount #{classes.$inbox-popout},
 #app-mount #{classes.$pinned-messages-popout} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 #app-mount #{classes.$pinned-messages-popout} #{classes.$pinned-messages-header},
@@ -31,22 +28,15 @@ $highlighted-menu-item: "#{$non-destructive-menu-item}:is(:hover, #{classes.$men
 /* Server Events dialog */
 #app-mount [role="dialog"] #{classes.$modal-root}:has(> #{classes.$events-list-content}) {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 #app-mount #{classes.$events-list-content} #{classes.$event-card} {
-    background-color: var(--spook-glass-dark) !important;
-}
-
-/* Glass styling */
-#app-mount #{classes.$channel-thread-popout} {
-    @include mixins.glass-panel();
+    @include mixins.glass-panel-dark();
 }
 
 /* Forum channel hover preview: retain its existing glass and add blur. */
-#app-mount #{classes.$channel-thread-popout}#{classes.$voice-call-invite-popover} {
-    --spook-muted: var(--spook-secondary);
-    @include mixins.backdrop-blur();
+#app-mount #{classes.$channel-thread-popout} {
+    @include mixins.glass-panel();
 }
 
 /* Forum preview names and labels. */
@@ -77,7 +67,6 @@ $highlighted-menu-item: "#{$non-destructive-menu-item}:is(:hover, #{classes.$men
     position: absolute;
     inset: 0;
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 
 }
 
@@ -87,7 +76,6 @@ $highlighted-menu-item: "#{$non-destructive-menu-item}:is(:hover, #{classes.$men
 #app-mount #{classes.$betterdiscord-tooltip},
 #app-mount #{classes.$reaction-tooltip} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 /* Tooltip pointer and triangle */
 #app-mount #{classes.$tooltip-v2-caret-icon} #{classes.$tooltip-v2-caret-fill},
@@ -124,7 +112,7 @@ $highlighted-menu-item: "#{$non-destructive-menu-item}:is(:hover, #{classes.$men
 /* Highlighted context menu icons */
 #app-mount #{classes.$menu-popout} #{$highlighted-menu-item} #{classes.$menu-popout-icon},
 #app-mount #{classes.$menu-popout} #{$highlighted-menu-item} #{classes.$menu-popout-icon} path[fill="currentColor"] {
-    @include mixins.icon-hover-glow($filter: var(--spook-glow-filter-strong) !important);
+    @include mixins.glow-icon();
     fill: var(--spook-neon) !important;
 }
 
@@ -135,6 +123,6 @@ $highlighted-menu-item: "#{$non-destructive-menu-item}:is(:hover, #{classes.$men
 
 /* Highlighted context menu labels */
 #app-mount #{classes.$menu-popout} #{$highlighted-menu-item} #{classes.$menu-popout-label} {
-    @include mixins.glowing-text();
-    filter: var(--spook-glow-filter-weak);
+    @include mixins.glow-text();
+    filter: var(--glow-drop-strong);
 }

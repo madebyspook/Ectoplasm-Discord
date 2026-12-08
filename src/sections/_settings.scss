@@ -11,8 +11,7 @@
 /* Settings backgrounds */
 #app-mount #{classes.$settings-modal}:has(#{classes.$settings-layout}),
 #app-mount [data-layer="CHANNEL_SETTINGS"] {
-    background: var(--spook-glass-dark) !important;
-    @include mixins.backdrop-blur();
+    @include mixins.glass-panel-dark();
 }
 
 /* Transparent settings inner surfaces */
@@ -52,8 +51,7 @@
 
 /* Current and highlighted user settings navigation */
 #app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}:is([aria-current="page"], :hover, :focus-visible) {
-    @include mixins.selection-highlight($shadow: var(--spook-glow-neon-weak));
-    color: var(--spook-neon) !important;
+    @include mixins.glow-text();
 }
 
 #app-mount #{classes.$settings-modal} #{classes.$settings-v2-sidebar} #{classes.$item-v2}:is([aria-current="page"], :hover, :focus-visible) [data-text-variant],
@@ -65,12 +63,10 @@
 #app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$server-notification-settings}),
 #app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$server-notification-settings}) #{classes.$select-dropdown} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Custom status dialog and its clear-after dropdown */
 #app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$custom-status-duration}),
 #app-mount #{classes.$select-popout}:has(#{classes.$custom-status-duration-option}) {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
