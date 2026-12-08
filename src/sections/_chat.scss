@@ -31,15 +31,15 @@
 /* Mentioned Bar */
 #app-mount #{classes.$mentioned}::before,
 #app-mount #{classes.$message}#{classes.$replying-to-indicator}::before {
-    @include mixins.accent-surface-glow();
+    background: var(--spook-accent) !important;
+    box-shadow: var(--spook-glow-accent) !important;
 }
 
 /* User and channel mentions */
 #app-mount .mention#{classes.$mention-wrapper},
 #app-mount #{classes.$chat-role-mention}#{classes.$mention-wrapper},
 #app-mount .channelMention#{classes.$mention-wrapper} {
-    color: var(--spook-neon) !important;
-    @include mixins.selection-highlight();
+    @include mixins.glow-text();
 }
 
 
@@ -51,7 +51,6 @@
 /* Original Poster badge glass background */
 #app-mount #{classes.$message} #{classes.$chat-bot-tag-op} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 /* Original Poster badge text */
 #app-mount #{classes.$message} #{classes.$chat-bot-tag-op} #{classes.$bot-text} {
@@ -79,12 +78,12 @@
 
 /* Chat links */
 #app-mount #{classes.$message} #{classes.$message-link} {
-    @include mixins.glowing-text($color: var(--spook-accent), $shadow: var(--spook-glow-neon-weak));
+    @include mixins.glow-accent();
 }
 
 /* Chat links hover */
 #app-mount #{classes.$message} #{classes.$message-link}:hover {
-    @include mixins.glowing-text($color: var(--spook-accent));
+    @include mixins.glow-text();
 }
 
 
@@ -95,8 +94,7 @@
 }
 /* Reply attachment text hover */
 #app-mount #{classes.$message-replied-text-preview}:hover #{classes.$message-replied-text-placeholder} {
-    color: var(--spook-neon) !important;
-    text-shadow: var(--spook-glow-neon-strong) !important;
+    @include mixins.glow-text();
 }
 /* Reply attachment icon */
 #app-mount #{classes.$chat-replied-text-content-trailing-icon} {
@@ -107,8 +105,7 @@
 /* Reply connector: highlight color and glow */
 #app-mount #{classes.$message-replied-spine},
 #app-mount #{classes.$message-replied-spine}:hover {
-    border-color: var(--spook-neon) !important;
-    @include mixins.connector-glow();
+    @include mixins.glow-connector();
 }
 
 
@@ -119,7 +116,7 @@
 }
 /* System message links */
 #app-mount #{classes.$message}#{classes.$chat-system-message} #{classes.$system-message-content} #{classes.$message-link} {
-    @include mixins.glowing-text($color: var(--spook-accent), $shadow: var(--spook-glow-neon-weak));
+    @include mixins.glow-accent();
 }
 /* System message timestamp */
 #app-mount #{classes.$message}#{classes.$chat-system-message} #{classes.$message-timestamp} {
@@ -130,7 +127,9 @@
 
 /* Own reaction: accent border and glow */
 #app-mount #{classes.$reaction}#{classes.$reaction-me} {
-    @include mixins.accent-outline-glow(border-color, var(--spook-accent));
+    @include mixins.glow-text();
+    border-color: var(--spook-accent);
+    box-shadow: var(--glow-box-default);
 }
 
 /* Own reaction: accent count */
@@ -144,7 +143,7 @@
 }
 /* Chat reaction count hover */
 #app-mount #{classes.$reaction}:hover #{classes.$reaction-count} {
-    @include mixins.glowing-text($shadow: var(--spook-glow-neon-strong) !important);
+    @include mixins.glow-text();
 }
 
 /* Chat add reaction icon */
@@ -153,7 +152,7 @@
 }
 /* Chat add reaction icon hover */
 #app-mount #{classes.$reaction-btn}:hover #{classes.$chat-icon} {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }
 
 /* Chat message hover toolbar buttons */
@@ -162,7 +161,7 @@
 }
 /* Chat message hover toolbar buttons hover */
 #app-mount #{classes.$message-hover-bar-button}#{classes.$message-button}:hover svg {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }
 
 
@@ -179,7 +178,7 @@
 
 /* Thread preview card message count link */
 #app-mount #{classes.$thread-embed} #{classes.$thread-cta} {
-    @include mixins.glowing-text($color: var(--spook-accent), $shadow: var(--spook-glow-neon-weak));
+    @include mixins.glow-accent();
 }
 
 /* Thread preview card content */
@@ -194,10 +193,7 @@
 
 /* Thread connector: retain Discord's rounded L-shape */
 #app-mount #{classes.$message}#{classes.$message-has-thread}::after {
-    @include mixins.connector-glow();
-    border-left-color: var(--spook-neon) !important;
-    border-bottom-color: var(--spook-neon) !important;
-    box-shadow: none !important;
+    @include mixins.glow-connector();
 }
 
 
@@ -205,7 +201,8 @@
 /* Unread divider */
 #app-mount #{classes.$divider}#{classes.$chat-has-content},
 #app-mount #{classes.$divider}#{classes.$divider-unread} {
-    @include mixins.accent-outline-glow(border-color, var(--spook-neon), $shadow: var(--spook-glow-accent));
+    border-color: var(--spook-neon); 
+    box-shadow: var(--spook-glow-accent);
 }
 
 /* Unread divider date text */
@@ -213,20 +210,17 @@
 #app-mount #{classes.$divider}#{classes.$divider-unread} #{classes.$divider-date} {
     @include mixins.glass-panel();
     color: var(--spook-neon) !important;
-    filter: var(--spook-glow-filter-weak);
-    @include mixins.backdrop-blur();
+    filter: var(--glow-drop-default);
 }
 
-/* Unread Divider Right New Tag */
+/* Unread Divider: Right "New" Label */
 #app-mount #{classes.$unread-pill} {
-    @include mixins.accent-surface-glow-neon();
-    @include mixins.glowing-text(
-        $color: var(--spook-accent),
-        $shadow: (
-            0 0px 5px rgba(0, 0, 0, 0),
-            0 -1px 2px rgba(255, 255, 255, 0.7)
-        )
-    );
+    background-color: var(--spook-neon) !important;
+    box-shadow: var(--glow-box-strong);
+    color: var(--spook-accent) !important;
+    text-shadow:
+        0 0px 5px rgba(0, 0, 0, 0),
+        0 -1px 2px rgba(255, 255, 255, 0.7);
 }
 
 /* Unread divider cap */
@@ -237,18 +231,19 @@
 
 /* New messages bar */
 #app-mount #{classes.$new-messages-bar} {
-    @include mixins.accent-surface-glow();
+    background: var(--spook-accent) !important;
+    box-shadow: var(--spook-glow-accent) !important;
 }
 
 /* Jump to present bar */
 #app-mount #{classes.$jump-to-present-bar} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Jump to present button */
 #app-mount #{classes.$jump-to-present-bar} #{classes.$button-v2} {
-    @include mixins.accent-surface-glow();
+    background: var(--spook-accent) !important;
+    box-shadow: var(--glow-box-strong) !important;
 }
 
 
@@ -256,13 +251,12 @@
 /* BetterDiscord addon embed */
 #app-mount .bd-addon-store-card-embed {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Embed: accent bar */
 #app-mount #{classes.$embed-full} {
     position: relative;
-    background: var(--spook-glass-dark) !important;
+    @include mixins.glass-panel-dark();
     border-left-color: var(--spook-neon) !important;
     filter: none !important;
     box-shadow: none !important;
@@ -291,7 +285,8 @@
 
 /* Winning poll answer frame */
 #app-mount #{classes.$poll-container} #{classes.$poll-answer}#{classes.$chat-victor-styles} #{classes.$poll-answer-inner} {
-    @include mixins.accent-outline-glow(border, 1px solid var(--spook-accent));
+    border: 1px solid var(--spook-accent) !important;
+    box-shadow: var(--glow-box-default) !important;
 }
 
 /* Winning poll answer percentage fill */
@@ -310,7 +305,8 @@
 
 /* Code block background */
 #app-mount #{classes.$markup} code {
-    @include mixins.glass-panel($background: var(--spook-glass-dark));
+    @include mixins.glass-panel();
+    @include mixins.glass-panel-dark();
 }
 
 /* Code block text */

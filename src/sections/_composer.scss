@@ -36,8 +36,7 @@ $dialog-date-picker: '#app-mount:has(#{$dialog-role} :is(#{classes.$schedule-for
 
 /* Message composer mentions */
 #app-mount #{classes.$channel-text-area} #{classes.$mention-wrapper} {
-    color: var(--spook-neon) !important;
-    @include mixins.selection-highlight();
+    @include mixins.glow-text();
 }
 
 
@@ -54,7 +53,7 @@ $dialog-date-picker: '#app-mount:has(#{$dialog-role} :is(#{classes.$schedule-for
 #app-mount #{classes.$channel-text-area} #{classes.$channel-text-area-button}:hover,
 #app-mount #{classes.$channel-text-area} #{classes.$composer-emoji-button}:hover,
 #app-mount #{classes.$channel-text-area} #{classes.$channel-app-launcher-button}:hover {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }    
 
 /* Animated expression icons paint through their own color variable. */
@@ -84,7 +83,7 @@ $dialog-date-picker: '#app-mount:has(#{$dialog-role} :is(#{classes.$schedule-for
 
 /* Reply bar close button hover */
 #app-mount #{classes.$reply-bar} #{classes.$reply-cancel-button}:hover {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }
 
 
@@ -101,30 +100,30 @@ $dialog-date-picker: '#app-mount:has(#{$dialog-role} :is(#{classes.$schedule-for
 
 /* Attachment preview action buttons hover */
 #app-mount #{classes.$channel-text-area-upload} #{classes.$composer-action-bar} #{classes.$message-button}:not(#{classes.$composer-dangerous}):hover {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }
 
 /* Attachment action bar background */
 #app-mount #{classes.$channel-text-area-upload} #{classes.$composer-action-bar},
 #app-mount #{classes.$channel-text-area-upload} #{classes.$message-button-wrapper} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Slash-command picker */
-#app-mount #{classes.$command-picker} {
+#app-mount #{classes.$command-picker},
+#app-mount #{classes.$command-picker-attached}:has(#{classes.$command-picker-title}) {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 
     #{classes.$command-picker-rail} {
-        background-color: var(--spook-glass-dark) !important;
+        @include mixins.glass-panel-dark();
 
         #{classes.$command-picker-rail-selected} {
             background-color: var(--spook-background-select) !important;
         }
     }
 
-    #{classes.$command-picker-category-label} {
+    #{classes.$command-picker-category-label},
+    #{classes.$command-picker-matches-label} {
         color: var(--spook-neon) !important;
     }
 
@@ -143,7 +142,7 @@ $dialog-date-picker: '#app-mount:has(#{$dialog-role} :is(#{classes.$schedule-for
         }
 
         #{classes.$command-picker-title} {
-            @include mixins.glowing-text($shadow: var(--spook-glow-neon-weak));
+            @include mixins.glow-text();
         }
     }
 }
@@ -151,23 +150,21 @@ $dialog-date-picker: '#app-mount:has(#{$dialog-role} :is(#{classes.$schedule-for
 /* Schedule Message, Set Custom Reminder and Create a Poll dialogs */
 #app-mount #{$dialog-role} #{classes.$modal-v2-container}:has(#{$composer-dialog-form}) {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
+/* Schedule Message, custom modal input fields */
 #app-mount #{$dialog-role} #{$composer-dialog-form} #{classes.$input-wrapper} {
-    background-color: var(--spook-glass-dark) !important;
+    @include mixins.glass-panel-dark();
 }
 
 /* Time and poll duration dropdowns */
 #app-mount #{$dialog-role} #{$composer-dialog-form} #{classes.$select-dropdown} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Scheduling, reminders and advanced search share the portaled calendar. */
 #{$dialog-date-picker} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 #{$dialog-date-picker} .react-datepicker__header {

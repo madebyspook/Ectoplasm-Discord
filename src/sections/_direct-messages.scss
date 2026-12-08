@@ -4,7 +4,6 @@
 /* Add to DM: scope the shared modal surface by its friend-list content. */
 #app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$direct-messages-scroller-inner}) {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* DM message authors use primary text without the theme's username highlight. */
@@ -20,7 +19,7 @@
 
 /* CollapsibleUI floating direct-message list */
 :where(:root:has(bd-styles > #CollapsibleUI-channelList_float)) #app-mount #{classes.$channels-sidebar-list} > #{classes.$private-channels} {
-    @include mixins.backdrop-blur();
+    @include mixins.glass-panel-dark();
 }
 
 /* Keep the DM list clear of the floating user panel */
@@ -31,7 +30,7 @@
 /* DM scrolling background */
 #app-mount #{classes.$private-channels} #{classes.$scroller-base},
 #app-mount #{classes.$private-channels} #{classes.$private-channels-search-bar} {
-    background: var(--spook-glass-dark) !important;
+    @include mixins.glass-panel-dark();
 }    
 
 /* DM Section */
@@ -54,15 +53,16 @@
 
 /* DM Section Hover */
 #app-mount #{classes.$private-channels-header} #{classes.$private-channels-header-text}:hover {
-    @include mixins.glowing-text();
-    filter: var(--spook-glow-filter-weak);
+    @include mixins.glow-text();
+    filter: var(--glow-drop-default);
 }
 
 /* Selected & Hovered DM */
 #app-mount #{classes.$private-channels} #{classes.$direct-messages-interactive-selected},
 #app-mount #{classes.$private-channels} #{classes.$private-channel-inner}:hover {
-    @include mixins.selection-highlight();
-    filter: var(--spook-glow-filter-weak);
+    background: var(--spook-background-select) !important;
+    @include mixins.glow-text();
+    filter: drop-shadow(0 0 4px rgba(from var(--spook-accent) r g b / 0.5));
 }
 
 /* Selected & Hovered DM Names */
@@ -73,6 +73,7 @@
 
 /* Unread DM indicator */
 #app-mount #{classes.$private-channels} #{classes.$direct-messages-unread-pill} {
-    @include mixins.accent-surface-glow-neon();
-    filter: var(--spook-glow-filter-strong);
+    background-color: var(--spook-neon) !important;
+    box-shadow: var(--glow-box-strong);
+    filter: var(--glow-drop-strong);
 }

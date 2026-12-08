@@ -13,15 +13,12 @@
 
 /* Forum edit sidebar glass */
 #app-mount #{classes.$standard-sidebar-view}:has(#{classes.$channel-settings-category}) #{classes.$settings-sidebar-scroller} {
-    background: var(--spook-glass-dark) !important;
-    @include mixins.backdrop-blur();
+    @include mixins.glass-panel-dark();
 }
 
 /* Forum edit content tint without a backdrop boundary */
 #app-mount #{classes.$standard-sidebar-view}:has(#{classes.$channel-settings-category}) #{classes.$settings-content-scroller} {
-    background: var(--spook-glass-dark) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    @include mixins.glass-panel-dark();
 }
 
 /* Transparent outer surfaces */
@@ -55,7 +52,7 @@
 #app-mount #{classes.$standard-sidebar-view}:has(#{classes.$channel-settings-category}) #{classes.$settings-tab}#{classes.$settings-tab-selected},
 #app-mount #{classes.$standard-sidebar-view}:has(#{classes.$channel-settings-category}) #{classes.$settings-tab}#{classes.$settings-tab-themed}:hover {
     background: var(--spook-background-select) !important;
-    @include mixins.glowing-text();
+    @include mixins.glow-text();
 }
 
 
@@ -64,7 +61,6 @@
 #app-mount #{classes.$standard-sidebar-view}:has(#{classes.$channel-settings-category}) #{classes.$select-menu-wrapper-with-bg}#{classes.$select-field},
 #app-mount #{classes.$standard-sidebar-view}:has(#{classes.$channel-settings-category}) #{classes.$select-dropdown} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Input and dropdown text */
@@ -84,5 +80,5 @@
 /* Dropdown arrow and close button hover */
 #app-mount #{classes.$standard-sidebar-view}:has(#{classes.$channel-settings-category}) #{classes.$select-field-chevron-button}:hover #{classes.$forum-edit-chevron-icon},
 #app-mount #{classes.$standard-sidebar-view}:has(#{classes.$channel-settings-category}) #{classes.$settings-close-button}:hover {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }

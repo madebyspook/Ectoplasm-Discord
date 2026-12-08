@@ -4,7 +4,6 @@
 /* Header */
 #app-mount #{classes.$header-bar} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Remove header decorations */
@@ -31,7 +30,7 @@
 /* Header action icons hover */
 #app-mount #{classes.$header-bar-icon-wrapper}#{classes.$chat-headers-clickable}:hover #{classes.$header-bar-icon},
 #app-mount #{classes.$header-bar-icon-wrapper}#{classes.$chat-headers-icon-disabled}:hover #{classes.$header-bar-icon} {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }
 
 /* Search field and Icon */

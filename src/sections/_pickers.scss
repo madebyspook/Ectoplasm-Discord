@@ -7,19 +7,16 @@ $message-picker-panels: "#app-mount :is(#emoji-picker-tab-panel, #sticker-picker
 #app-mount #{classes.$emoji-picker-inspector},
 #app-mount #{classes.$emoji-content-wrapper} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Profile image source and avatar GIF dialogs */
 #app-mount [role="dialog"] #{classes.$modal-v2-container}:has(:is(#{classes.$avatar-image-picker-options}, #{classes.$avatar-gif-picker})) {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Emoji skin-tone options */
 #app-mount #emoji-picker-tab-panel #{classes.$emoji-skin-tone-options} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Transparent picker inner surfaces */
@@ -34,14 +31,9 @@ $message-picker-panels: "#app-mount :is(#emoji-picker-tab-panel, #sticker-picker
     background: transparent !important;
 }
 
-/* Active picker tab */
-#app-mount #{classes.$pickers-nav-button-active} {
-    background: var(--spook-glass-dark) !important;
-}
-
 /* Emoji grid selection */
 #app-mount #emoji-picker-tab-panel #{classes.$emoji-item-selected} {
-    @include mixins.selection-highlight($shadow: var(--spook-glow-neon-weak));
+    background: var(--spook-background-select) !important;
 }
 
 /* Picker scrollbar */
@@ -53,7 +45,6 @@ $message-picker-panels: "#app-mount :is(#emoji-picker-tab-panel, #sticker-picker
 /* Picker search glass styling */
 #{$message-picker-panels} #{classes.$input-container} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 #{$message-picker-panels} #{classes.$input-container}:has(#{classes.$input}:focus-visible) {

@@ -3,8 +3,7 @@
 
 /* Search results use the same dark glass as the channel and member lists. */
 #app-mount #{classes.$search-results-wrap} {
-    background: var(--spook-glass-dark) !important;
-    @include mixins.backdrop-blur();
+    @include mixins.glass-panel-dark();
 }
 
 /* Clear result surfaces without changing controls, embeds or code blocks. */
@@ -25,17 +24,11 @@
 /* Search suggestions dropdown: outer popout and scrollable inner layer */
 #app-mount #{classes.$search-popout} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Quick Switcher */
 #app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$quick-switcher}) {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
-}
-
-#app-mount #{classes.$quick-switcher} #{classes.$quick-switcher-input} {
-    background-color: var(--spook-glass-dark) !important;
 }
 
 #app-mount #{classes.$quick-switcher} [role="option"]:is(:hover, [aria-selected="true"]):not([aria-disabled="true"]) {
@@ -45,16 +38,10 @@
 /* Advanced search filters dialog */
 #app-mount [role="dialog"] #{classes.$modal-v2-container}:has(#{classes.$search-filters-form}) {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
-}
-
-#app-mount [role="dialog"] #{classes.$search-filters-form} #{classes.$input-wrapper} {
-    background-color: var(--spook-glass-dark) !important;
 }
 
 #app-mount [role="dialog"] #{classes.$search-filters-form} #{classes.$select-dropdown} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 
@@ -76,7 +63,7 @@
     color: var(--spook-primary) !important;
 }
 #app-mount #{classes.$search-clear-search-history}:hover #{classes.$search-clear-search-history-icon} {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }
 
 /* Search filter sublabels: in:, has:, mentions: */
@@ -95,6 +82,6 @@
 #app-mount #{classes.$search-popout-item-container}:is(:hover, [aria-selected="true"]) #{classes.$search-item-icon},
 #app-mount #{classes.$search-popout-item-container}:is(:hover, [aria-selected="true"]) [data-text-variant],
 #app-mount #{classes.$search-popout-item-container}:is(:hover, [aria-selected="true"]) #{classes.$search-non-text} {
-    @include mixins.glowing-text();
-    filter: var(--spook-glow-filter-strong);
+    @include mixins.glow-text();
+    filter: var(--glow-drop-strong);
 }

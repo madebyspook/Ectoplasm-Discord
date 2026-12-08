@@ -4,13 +4,13 @@
 /* Member list background */
 #app-mount #{classes.$members},
 #app-mount #{classes.$members-wrap}#{classes.$members-wrap-container} {
-    background: var(--spook-glass-dark) !important;
+    @include mixins.glass-panel-dark();
 }
 
 /* CollapsibleUI floating member list */
 :where(:root:has(bd-styles > #CollapsibleUI-membersList_float)) #app-mount #{classes.$members-wrap}:not(#{classes.$members-wrap-container}) > #{classes.$members},
 :where(:root:has(bd-styles > #CollapsibleUI-membersList_float)) #app-mount #{classes.$members-wrap}#{classes.$members-wrap-container} {
-    @include mixins.backdrop-blur();
+    @include mixins.glass-panel-dark();
 }
 
 /* Transparent member rows and outer surfaces */
@@ -22,8 +22,7 @@
 
 /* Stronger member row hover */
 #app-mount #{classes.$member}:hover {
-    @include mixins.selection-highlight($shadow: var(--spook-glow-neon-weak));
-    filter: var(--spook-glow-filter-weak);
+    background: var(--spook-background-select) !important;
 }
 
 /* Member group headings */

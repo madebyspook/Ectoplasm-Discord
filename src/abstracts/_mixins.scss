@@ -9,26 +9,17 @@
 
     background-color: var(--spook-background-fill);
     background-image:
-        var(--spook-background-color, none),
+        linear-gradient(
+            rgba(from var(--spook-bg-gradient-upper) r g b / var(--spook-bg-darken-factor)),
+            rgba(from var(--spook-bg-gradient-lower) r g b / var(--spook-bg-darken-factor))
+        ),
         var(--spook-background-image, none);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
 
-    filter: var(--spook-glass-filter);
+    filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
 }
-
-/* Version with Mac OS Vibrance transparency - Need some work, collapsible UI panels are not blurry with it */
-@mixin wallpaper-layer-vibrance {
-     content: "";
-     position: absolute;
-     inset: 0;
-     z-index: -1;
-     pointer-events: none;
-
-     background: transparent !important;
- }
-
 
 @mixin wallpaper-host {
     position: relative;
@@ -38,68 +29,59 @@
 
 // Glass
 
-@mixin glass-panel(
-    $background: var(--spook-glass-light),
-) {
-    background: $background !important;
-    border: var(--spook-glass-border) !important;
-    border-radius: var(--spook-glass-border-radius);
-    box-shadow: var(--spook-glass-box-shadow) !important;
-}
+@mixin glass-panel() {
+    background: rgb(from var(--glass-milky-fill-color) r g b / var(--glass-milky-fill-opacity)) !important;
+    border: 1px solid rgb(from var(--glass-milky-border-color) r g b / var(--glass-milky-border-opacity)) !important;
+    border-radius: var(--radius-medium);
+    box-shadow:
+        inset 0 1px 0 rgba(from var(--glass-milky-border-color) r g b / 1),
+        inset 1px 0 0 rgba(from var(--glass-milky-border-color) r g b / 0.25),
+        0 1px 3px rgba(0, 0, 0, 0.25),
+        0 0 12px rgba(from var(--spook-accent) r g b / 0.30),
+        0 0 24px rgba(from var(--spook-accent) r g b / 0.12) !important;
+    
+    $filter: blur(var(--glass-milky-blur)) saturate(var(--glass-milky-saturation));
+    backdrop-filter: $filter;
+    -webkit-backdrop-filter: $filter;
+    }
 
-@mixin backdrop-blur {
-    backdrop-filter: var(--spook-glass-filter);
-    -webkit-backdrop-filter: var(--spook-glass-filter);
+@mixin glass-panel-dark {
+    background: rgb(from var(--glass-dark-fill-color) r g b / var(--glass-dark-fill-opacity)) !important;
+    $filter: blur(var(--glass-dark-blur)) saturate(var(--glass-dark-saturation));
+    backdrop-filter: $filter;
+    -webkit-backdrop-filter: $filter;
 }
 
 // Glow
 
-@mixin icon-hover-glow($filter: var(--spook-glow-filter-strong)) {
+@mixin glow-icon() {
     color: var(--spook-neon) !important;
-    filter: $filter;
+    filter: var(--glow-drop-strong) !important;
 }
 
-@mixin glowing-text(
-    $color: var(--spook-neon),
-    $shadow: var(--spook-glow-neon-strong),
-) {
-    color: $color !important;
-    text-shadow: $shadow;
+@mixin glow-text() {
+    color: var(--spook-neon) !important;
+    text-shadow: var(--glow-text-strong);
 }
 
-@mixin selection-highlight($shadow: var(--spook-glow-neon-strong)) {
-    background: var(--spook-background-select) !important;
-    text-shadow: $shadow;
+@mixin glow-accent() {
+    color: var(--spook-accent) !important;
+    text-shadow: var(--glow-text-default);
 }
 
-@mixin accent-surface-glow {
-    background: var(--spook-accent) !important;
-    box-shadow: var(--spook-glow-accent) !important;
-}
-
-// Channel unread indicators: uses neon background-color and a non-important shadow.
-@mixin accent-surface-glow-neon {
-    background-color: var(--spook-neon) !important;
-    box-shadow: var(--spook-glow-accent);
-}
-
-@mixin connector-glow {
-    background: transparent !important;
-    filter: var(--spook-glow-filter-accent);
-}
-
-@mixin accent-outline-glow(
-    $border-property,
-    $border-value,
-    $shadow: var(--spook-glow-neon-weak)
-) {
-    #{$border-property}: $border-value !important;
-    box-shadow: $shadow !important;
+@mixin glow-connector {
+    border-color: var(--spook-neon) !important;
+    filter: 
+        drop-shadow(0 0 1px rgb(from var(--spook-accent) r g b / 1))
+        drop-shadow(0 0 2px rgb(from var(--spook-accent) r g b / 0.9))
+        drop-shadow(0 0 4px rgb(from var(--spook-accent) r g b / 0.8))
+        drop-shadow(0 0 8px rgb(from var(--spook-accent) r g b / 0.7));
 }
 
 @mixin notification-badge {
-    @include accent-surface-glow-neon;
-    filter: var(--spook-glow-filter-strong);
+    background-color: var(--spook-neon) !important;
+    box-shadow: var(--glow-box-strong);
+    filter: var(--glow-drop-default);
     text-shadow:
         0 1px 3px rgba(0, 0, 0, 1),
         0 0 5px rgba(0, 0, 0, 0.9) !important;

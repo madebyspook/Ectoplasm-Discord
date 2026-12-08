@@ -16,7 +16,6 @@
 /* Forum all-tags panel */
 #app-mount #{classes.$forum-tags-popout} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Clear the Sort & View wrapper behind the glass context menu. */
@@ -39,7 +38,6 @@
 #app-mount #{classes.$forum-tags-container} #{classes.$forum-tags-button},
 #app-mount #{classes.$forum-tags-container} #{classes.$post-pill} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Forum sort and all-tags labels/icons */
@@ -52,12 +50,12 @@
 #app-mount #{classes.$forum-tags-container} #{classes.$forum-sort-dropdown}:hover *,
 #app-mount #{classes.$forum-tags-container} #{classes.$forum-tags-button}:hover *,
 #app-mount #{classes.$forum-tags-container} #{classes.$post-pill}:hover {
-    @include mixins.glowing-text();
+    @include mixins.glow-text();
 }
 
 /* New post count */
 #app-mount #{classes.$channel-new-post-count} {
-    @include mixins.glowing-text($color: var(--spook-accent));
+    @include mixins.glow-text();
 }
 
 /* Forum New Post button */
@@ -66,7 +64,7 @@
 }
 /* Forum New Post button hover */
 #app-mount #{classes.$forum-container} button#{classes.$button-v2-primary}:hover {
-    box-shadow: var(--spook-glow-neon-strong) !important;
+    box-shadow: var(--glow-box-strong) !important;
 }
 
 /* Forum new post shortcut row */
@@ -85,26 +83,20 @@
 
 /* New post tag hover and keyboard focus */
 #app-mount #{classes.$new-post-form} #{classes.$post-pill}[aria-pressed="false"]:is(:hover, :focus-visible) {
-    @include mixins.selection-highlight($shadow: var(--spook-glow-neon-weak));
+    background: var(--spook-background-select) !important;
+    @include mixins.glow-text();
 }
 
 
 
 /* Forum Post Cards */
 #app-mount #{classes.$forum-main-card} {
-    @include mixins.glass-panel($background: var(--spook-glass-card));
-    @include mixins.backdrop-blur();
+    @include mixins.glass-panel();
 }
 
 /* Forum Post Cards Hover */
 #app-mount #{classes.$forum-main-card}:hover {
-    background: var(--spook-glass-card-hover) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.65),
-        inset 1px 0 0 rgba(255, 255, 255, 0.22),
-        inset -1px 0 0 var(--spook-glass-edge-shadow),
-        0 0 14px rgba(from var(--spook-accent) r g b / 0.45),
-        0 0 30px rgba(from var(--spook-accent) r g b / 0.20) !important;
+    background: var(--spook-background-select) !important;
 }
 
 /* Forum post card tag label */
@@ -136,7 +128,6 @@
 #app-mount #{classes.$post-thread-button-container},
 #app-mount #{classes.$post-thread-button-container}#{classes.$post-thread-button-header} {
     @include mixins.glass-panel();
-    @include mixins.backdrop-blur();
 }
 
 /* Forum post Header: Reaction icon, text, following text, checkmark & link buttons, reaction count */
@@ -152,13 +143,12 @@
 #app-mount #{classes.$forums-reaction-btn}:hover #{classes.$forum-reaction-icon},
 #app-mount #{classes.$post-thread-button-container} #{classes.$forums-reaction-btn}#{classes.$post-thread-add-react-button}:hover,
 #app-mount #{classes.$forums-reaction}:hover #{classes.$forums-reaction-count} {
-    color: var(--spook-neon) !important;
-    text-shadow: var(--spook-glow-neon-strong) !important;
+    @include mixins.glow-text();
 }
 /* Forum post Header: Hover Icons */
 #app-mount #{classes.$post-thread-buttons} #{classes.$button-v2}#{classes.$button-v2-secondary}:hover,
 #app-mount #{classes.$post-thread-buttons} #{classes.$button-v2}#{classes.$button-v2-secondary}:hover svg,
 #app-mount #{classes.$post-thread-buttons} #{classes.$button-v2}#{classes.$button-v2-secondary}:hover [class*="lineClamp"],
 #app-mount #{classes.$post-thread-button-container} #{classes.$forums-reaction-btn}#{classes.$post-thread-add-react-button}:hover #{classes.$forum-reaction-icon} {
-    @include mixins.icon-hover-glow();
+    @include mixins.glow-icon();
 }

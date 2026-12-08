@@ -29,7 +29,7 @@
 
 /* Channel rows */
 #app-mount #{classes.$browse-channels-chat} #{classes.$browse-channels-channel-row} {
-    background: var(--spook-glass-dark) !important;
+    @include mixins.glass-panel-dark();
 }
 
 #app-mount #{classes.$browse-channels-chat} #{classes.$browse-channels-channel-row}:not(#{classes.$browse-channels-channel-row-disabled}):is(:hover, :focus-within) {
