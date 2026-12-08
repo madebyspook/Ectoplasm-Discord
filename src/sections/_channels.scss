@@ -71,7 +71,7 @@
 /* Unread channel Glow */
 #app-mount #{classes.$channels-container} #{classes.$channel-wrapper-unread} #{classes.$channel-name},
 #app-mount #{classes.$channels-container} #{classes.$channel-wrapper-unread} #{classes.$channel-icon} {
-    filter: var(--glow-drop-default);
+    filter: var(--brand-glow-drop-default);
 }
 
 /* Selected & hovered channel rows: background and glow */
@@ -105,7 +105,7 @@
 #app-mount #{classes.$channels-container} #{classes.$category-container-default}:hover #{classes.$category-name},
 #app-mount #{classes.$channels-container} #{classes.$category-container-default}:hover #{classes.$category-icon} {
     @include mixins.glow-text();
-    filter: var(--glow-drop-default);
+    filter: var(--brand-glow-drop-default);
 }
 
 /* Unread Indicator */

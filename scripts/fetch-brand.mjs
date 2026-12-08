@@ -7,6 +7,7 @@ const response = await fetch(source, { signal: AbortSignal.timeout(15_000) });
 if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
 const tokens = await response.text();
+if (!/^\s*--brand-color-electric:/m.test(tokens)) throw new Error('Brand CSS is missing namespaced tokens');
 
 await mkdir(new URL('.', destination), { recursive: true });
 await writeFile(destination, tokens);

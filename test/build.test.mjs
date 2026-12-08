@@ -139,7 +139,7 @@ test('Brand tokens, shared configuration, and metadata reach both artifacts with
     assert.equal(run(directory).status, 0);
     const before = outputs(directory);
     const brand = join(directory, '.generated/brand.css');
-    writeFileSync(brand, readFileSync(brand, 'utf8').replace(/--color-neon:\s*[^;]+;/, '--color-neon: #f0ab12;'));
+    writeFileSync(brand, readFileSync(brand, 'utf8').replace(/--brand-color-neon:\s*[^;]+;/, '--brand-color-neon: #f0ab12;'));
     assert.equal(run(directory, '--check').status, 1);
     assert.deepEqual(outputs(directory), before, 'Checking changed Brand tokens must not rewrite either artifact.');
 
@@ -161,12 +161,12 @@ test('Brand tokens, shared configuration, and metadata reach both artifacts with
       assert.ok(file.includes('--spook-bg-darken-factor: 0.4;'));
     }
     const css = contents(directory, 'dist/Ectoplasm.css');
-    assert.match(css, /--color-neon: #f0ab12;/i);
-    assert.match(css, /--spook-neon: var\(--color-neon\);/);
+    assert.match(css, /--brand-color-neon: #f0ab12;/i);
+    assert.match(css, /--spook-neon: var\(--brand-color-neon\);/);
     assert.match(css, /color: var\(--spook-neon\)/);
-    assert.ok(css.indexOf('--spook-accent: var(--color-electric);') < css.indexOf('--spook-accent: #ff00ff;'));
+    assert.ok(css.indexOf('--spook-accent: var(--brand-color-electric);') < css.indexOf('--spook-accent: #ff00ff;'));
     const loader = contents(directory, 'Ectoplasm.theme.css');
-    assert.doesNotMatch(loader, /--color-neon:/);
+    assert.doesNotMatch(loader, /--brand-color-neon:/);
     assert.equal((loader.match(/@import /g) || []).length, 1);
     assert.ok(loader.indexOf('@import') < loader.indexOf(':root'), 'User configuration must follow the imported defaults.');
     assert.equal(run(directory, '--check').status, 0);
@@ -251,8 +251,8 @@ test('watch recovers from errors, detects metadata and file changes, and writes 
       const dev = readFileSync(installed, 'utf8');
       assert.equal((dev.match(/@name /g) || []).length, 1);
       assert.match(dev, /^\/\*\*\n \* @name EctoplasmDev\n/);
-      assert.match(dev, /--color-electric: #[\da-f]+;/i);
-      assert.match(dev, /--spook-accent: var\(--color-electric\);/);
+      assert.match(dev, /--brand-color-electric: #[\da-f]+;/i);
+      assert.match(dev, /--spook-accent: var\(--brand-color-electric\);/);
       assert.equal(dev.includes('@updateUrl'), false);
       assert.equal(dev.includes('@import'), false);
 

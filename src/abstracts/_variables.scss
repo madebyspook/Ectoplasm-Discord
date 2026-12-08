@@ -6,13 +6,13 @@
 
 :root {
     /* Accent and text defaults */
-    --spook-accent: var(--color-electric);
-    --spook-neon: var(--color-neon);
-    --spook-primary: var(--dark-text-primary);
-    --spook-secondary: var(--dark-text-secondary);
-    --spook-muted: var(--dark-text-muted);
-    --spook-bg-gradient-upper: var(--dark-background-primary);
-    --spook-bg-gradient-lower: var(--dark-background-primary);
+    --spook-accent: var(--brand-color-electric);
+    --spook-neon: var(--brand-color-neon);
+    --spook-primary: var(--brand-dark-text-primary);
+    --spook-secondary: var(--brand-dark-text-secondary);
+    --spook-muted: var(--brand-dark-text-muted);
+    --spook-bg-gradient-upper: var(--brand-dark-background-primary);
+    --spook-bg-gradient-lower: var(--brand-dark-background-primary);
 
     --spook-background-select: rgba(from var(--spook-accent) r g b / 0.2);
 

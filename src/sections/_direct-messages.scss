@@ -54,7 +54,7 @@
 /* DM Section Hover */
 #app-mount #{classes.$private-channels-header} #{classes.$private-channels-header-text}:hover {
     @include mixins.glow-text();
-    filter: var(--glow-drop-default);
+    filter: var(--brand-glow-drop-default);
 }
 
 /* Selected & Hovered DM */
@@ -74,6 +74,6 @@
 /* Unread DM indicator */
 #app-mount #{classes.$private-channels} #{classes.$direct-messages-unread-pill} {
     background-color: var(--spook-neon) !important;
-    box-shadow: var(--glow-box-strong);
-    filter: var(--glow-drop-strong);
+    box-shadow: var(--brand-glow-box-strong);
+    filter: var(--brand-glow-drop-strong);
 }

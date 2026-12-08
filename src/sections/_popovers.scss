@@ -124,5 +124,5 @@ $highlighted-menu-item: "#{$non-destructive-menu-item}:is(:hover, #{classes.$men
 /* Highlighted context menu labels */
 #app-mount #{classes.$menu-popout} #{$highlighted-menu-item} #{classes.$menu-popout-label} {
     @include mixins.glow-text();
-    filter: var(--glow-drop-strong);
+    filter: var(--brand-glow-drop-strong);
 }
