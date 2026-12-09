@@ -48,6 +48,7 @@ Outstanding styling and verification tasks in `src/main.scss` order. Remove item
 - [ ] More message options → Schedule Message → Time. Check selected and disabled options with the keyboard.
 - [ ] In an existing schedule’s management view, check the overflow menu for a separate Custom Duration action.
 - [ ] Check reply and mention autocomplete, announcement Follow, attachment controls including destructive hover and focus, and audio controls. Use existing content or unsent drafts.
+- [ ] In a server with unfinished guide tasks, inspect the black Next bar above the composer.
 
 ## Forums
 
@@ -79,3 +80,7 @@ Outstanding styling and verification tasks in `src/main.scss` order. Remove item
 - [ ] Window toolbar → Inbox. Check tabs other than Mentions, entry actions, and empty states.
 - [ ] Channel toolbar → Threads in a populated channel. Check previews, count links, and connectors. Hover a child thread in the channel list that exposes a separate preview.
 - [ ] Check message toolbar buttons other than More, including their tooltip text and carets.
+
+## Browse channels
+
+- [ ] Verify server guide card styling, hover, and keyboard focus in a server where the guide is available.
