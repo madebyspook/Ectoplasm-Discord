@@ -1,6 +1,47 @@
 @use "../abstracts/classes";
 @use "../abstracts/mixins";
 
+/* Server guide cards */
+#app-mount #{classes.$server-guide-content} #{classes.$server-guide-welcome},
+#app-mount #{classes.$server-guide-content} #{classes.$server-guide-action} {
+    @include mixins.glass-panel();
+}
+
+#app-mount #{classes.$server-guide-content} [role="button"]:is(:hover, :focus-within) #{classes.$server-guide-action} {
+    background: var(--spook-background-select) !important;
+}
+
+#app-mount #{classes.$server-guide-action} #{classes.$server-guide-channel-icon},
+#app-mount #{classes.$server-guide-action} #{classes.$server-guide-rules-icon} {
+    background: transparent !important;
+}
+
+/* Server onboarding wallpaper and prompt */
+#app-mount #{classes.$server-onboarding-main} {
+    @include mixins.wallpaper-host();
+}
+
+#app-mount #{classes.$server-onboarding-main}::before {
+    @include mixins.wallpaper-layer();
+}
+
+#app-mount #{classes.$server-onboarding-main} #{classes.$server-onboarding-gradient} {
+    display: none;
+}
+
+#app-mount #{classes.$server-onboarding-main} #{classes.$server-onboarding-prompt} {
+    @include mixins.glass-panel();
+}
+
+#app-mount #{classes.$server-onboarding-prompt} #{classes.$server-onboarding-navigation},
+#app-mount #{classes.$server-onboarding-prompt} #{classes.$server-onboarding-overlay} {
+    background: transparent !important;
+}
+
+#app-mount #{classes.$server-onboarding-prompt} #{classes.$server-onboarding-rules} {
+    @include mixins.glass-panel-dark();
+}
+
 /* Browse Channels wallpaper */
 #app-mount #{classes.$browse-channels-chat}::before {
     @include mixins.wallpaper-layer();

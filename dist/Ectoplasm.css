@@ -1,7 +1,7 @@
 /**
  * @name Ectoplasm
  * @author Made By Spook
- * @version 1.5.2
+ * @version 1.5.3
  * @description A sleek, near-black Discord theme with icy blue accents and optional blurred backgrounds for a translucent, glass-like appearance.
  * @source https://github.com/madebyspook/Ectoplasm-Discord
  * @updateUrl https://madebyspook.github.io/Ectoplasm-Discord/Ectoplasm.theme.css
@@ -2429,6 +2429,84 @@ body,
 /* Picker category labels */
 #app-mount .categoryName_d2GpC2 {
   color: var(--spook-neon) !important;
+}
+
+
+/* Server guide cards */
+#app-mount .homeContent_MG-lb3 .welcomeMessageContainer_V0jlC3,
+#app-mount .homeContent_MG-lb3 .action_THKl7E {
+  background: rgb(from var(--brand-glass-milky-fill-color) r g b/var(--brand-glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--brand-glass-milky-border-color) r g b/var(--brand-glass-milky-border-opacity)) !important;
+  border-radius: var(--brand-radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--brand-glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--brand-glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--brand-glass-milky-blur)) saturate(var(--brand-glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--brand-glass-milky-blur)) saturate(var(--brand-glass-milky-saturation));
+}
+
+
+#app-mount .homeContent_MG-lb3 [role=button]:is(:hover, :focus-within) .action_THKl7E {
+  background: var(--spook-background-select) !important;
+}
+
+
+#app-mount .action_THKl7E .channelIconContainer_THKl7E,
+#app-mount .action_THKl7E .rulesIconContainer_THKl7E {
+  background: transparent !important;
+}
+
+
+/* Server onboarding wallpaper and prompt */
+#app-mount .main_kgfy3D {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+
+#app-mount .main_kgfy3D::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-color: var(--spook-background-fill);
+  background-image: linear-gradient(rgba(from var(--spook-bg-gradient-upper) r g b/var(--spook-bg-darken-factor)), rgba(from var(--spook-bg-gradient-lower) r g b/var(--spook-bg-darken-factor))), var(--spook-background-image, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  filter: blur(var(--brand-glass-milky-blur)) saturate(var(--brand-glass-milky-saturation));
+}
+
+
+#app-mount .main_kgfy3D .pulseGradient_BUFBam {
+  display: none;
+}
+
+
+#app-mount .main_kgfy3D .prompt_8Ei6w_ {
+  background: rgb(from var(--brand-glass-milky-fill-color) r g b/var(--brand-glass-milky-fill-opacity)) !important;
+  border: 1px solid rgb(from var(--brand-glass-milky-border-color) r g b/var(--brand-glass-milky-border-opacity)) !important;
+  border-radius: var(--brand-radius-medium);
+  box-shadow: inset 0 1px 0 rgba(from var(--brand-glass-milky-border-color) r g b/1), inset 1px 0 0 rgba(from var(--brand-glass-milky-border-color) r g b/0.25), 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 12px rgba(from var(--spook-accent) r g b/0.3), 0 0 24px rgba(from var(--spook-accent) r g b/0.12) !important;
+
+  backdrop-filter: blur(var(--brand-glass-milky-blur)) saturate(var(--brand-glass-milky-saturation));
+  -webkit-backdrop-filter: blur(var(--brand-glass-milky-blur)) saturate(var(--brand-glass-milky-saturation));
+}
+
+
+#app-mount .prompt_8Ei6w_ .navButtons_8Ei6w_,
+#app-mount .prompt_8Ei6w_ .overlay_8Ei6w_ {
+  background: transparent !important;
+}
+
+
+#app-mount .prompt_8Ei6w_ .termsFieldBody_8Ei6w_ {
+  background: rgb(from var(--brand-glass-dark-fill-color) r g b/var(--brand-glass-dark-fill-opacity)) !important;
+  backdrop-filter: blur(var(--brand-glass-dark-blur)) saturate(var(--brand-glass-dark-saturation));
+  -webkit-backdrop-filter: blur(var(--brand-glass-dark-blur)) saturate(var(--brand-glass-dark-saturation));
 }
 
 
